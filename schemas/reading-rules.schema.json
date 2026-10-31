@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "paywalls": {
+      "type": "object",
+      "properties": {
+        "known_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "article_fetch": {
+          "const": "skip_known_domains_and_stop_at_detected_gates"
+        },
+        "summary_scope": {
+          "const": "newsletter_only"
+        },
+        "briefing_eligibility": {
+          "const": "include_if_relevant"
+        },
+        "retry_policy": {
+          "const": "do_not_retry"
+        }
+      },
+      "required": [
+        "known_domains",
+        "article_fetch",
+        "summary_scope",
+        "briefing_eligibility",
+        "retry_policy"
+      ],
+      "additionalProperties": false
+    },
+    "http": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "const": "all_senders"
+        },
+        "primary": {
+          "const": "requests"
+        },
+        "fallback": {
+          "const": "curl_cffi_chrome"
+        }
+      },
+      "required": [
+        "scope",
+        "primary",
+        "fallback"
+      ],
+      "additionalProperties": false
+    },
+    "papers": {
+      "type": "object",
+      "properties": {
+        "domains": {
+          "const": [
+            "arxiv.org"
+          ]
+        },
+        "content_kind": {
+          "const": "paper"
+        },
+        "reader_target": {
+          "const": "abstract_landing_page"
+        },
+        "required_artifact_fields": {
+          "const": [
+            "abstract",
+            "pdf_url"
+          ]
+        },
+        "pdf_reading": {
+          "const": "not_required"
+        }
+      },
+      "required": [
+        "domains",
+        "content_kind",
+        "reader_target",
+        "required_artifact_fields",
+        "pdf_reading"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "paywalls",
+    "http",
+    "papers"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

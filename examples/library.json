@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "bundle_kind": "example",
+  "sources": [
+    {
+      "id": "46387f9f-40c5-5a38-8386-2d239ffa9a78",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "name": "KDnuggets",
+      "kind": "newsletter",
+      "sender_addresses": [
+        "editor1@kdnuggets.com"
+      ],
+      "recognition_hints": [
+        "KDnuggets",
+        "Weekly Digest",
+        "Standalone webinar promotions are possible"
+      ],
+      "reading_policy": "all_editorial_links"
+    }
+  ],
+  "messages": [
+    {
+      "id": "26e54d29-3746-5da2-987e-714b282f92bc",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "source_id": "46387f9f-40c5-5a38-8386-2d239ffa9a78",
+      "external_message_id_sha256": "71aa7c3426e99ff2b1d013e68eae43ccc2ddb89d4dff92f42fe2e6b9178711ab",
+      "sender_address": "editor1@kdnuggets.com",
+      "subject": "5 Best GitHub Repositories for AI Agent Skills • 7 Advanced Python Design Patterns for Data Scientists",
+      "sent_at": "2026-10-28T18:31:12+00:00",
+      "received_at": "2026-10-28T18:31:32+00:00",
+      "received_at_basis": "received_header",
+      "raw_path": "evaluation/private/kdnuggets-2026-10-28.eml",
+      "raw_sha256": "12da6f79ba789c3df41d73be5bbe8319b54f4e4e063a4685695b1fa660337d9b",
+      "normalized_path": "evaluation/private/kdnuggets-2026-10-28.json",
+      "normalized_sha256": "a289a50ecd83f01ed5e8dbd7b1bcb81f55ab8bb7a86503ef200cbfad356ae209",
+      "state": "pending"
+    },
+    {
+      "id": "c11d162f-a28a-5c0f-8bec-935ae4c7c71e",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "source_id": "46387f9f-40c5-5a38-8386-2d239ffa9a78",
+      "external_message_id_sha256": "044b3f49cd85f865e596042cdf56c8af9482f9eeffd7ddf514d1b68761257b2f",
+      "sender_address": "editor1@kdnuggets.com",
+      "subject": "[Oct 29 Webinar] The Agentic Operating Model with LangChain",
+      "sent_at": "2026-10-28T15:46:52+00:00",
+      "received_at": "2026-10-28T15:47:32+00:00",
+      "received_at_basis": "received_header",
+      "raw_path": "evaluation/private/kdnuggets-webinar-2026-10-28.eml",
+      "raw_sha256": "96a0af94488feeea7f277cdaa7612b6c299ced8c8950480c423df79d763c1997",
+      "normalized_path": "evaluation/private/kdnuggets-webinar-2026-10-28.json",
+      "normalized_sha256": "50595292da2ec2d524cea30fa0cd056344f9c5bb0badd885564935f3673f1d93",
+      "state": "pending"
+    }
+  ],
+  "articles": [
+    {
+      "id": "df5199f0-79e4-5aec-878f-e65e016c930f",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "title": "How to Process Large JSON Files in Python With ijson",
+      "title_status": "provisional",
+      "authors": [
+        "Kanwal Mehreen"
+      ],
+      "publisher_name": "KDnuggets",
+      "discovery": [
+        {
+          "record_id": "26e54d29-3746-5da2-987e-714b282f92bc",
+          "source_id": "46387f9f-40c5-5a38-8386-2d239ffa9a78",
+          "locator": "L8"
+        }
+      ],
+      "published_at": null,
+      "source_updated_at": null,
+      "publication_date_text": null,
+      "content_kind": "tutorial",
+      "category": "how_to",
+      "tags": [
+        "python",
+        "data-engineering"
+      ],
+      "urls": {
+        "original": [],
+        "direct": null,
+        "resolved": null,
+        "canonical": null,
+        "resolution_method": "unresolved",
+        "resolved_at": null
+      },
+      "retrieval": {
+        "status": "pending",
+        "method": "none",
+        "attempted_at": null,
+        "retrieved_at": null,
+        "snapshot_path": null,
+        "snapshot_sha256": null,
+        "reason": "Illustrative public record. Actual personalized discovery link is in the private fixture."
+      },
+      "sponsorship": {
+        "status": "not_declared",
+        "sponsor_name": null,
+        "evidence": [
+          {
+            "record_id": "26e54d29-3746-5da2-987e-714b282f92bc",
+            "locator": "L8; Python & Data Tools",
+            "excerpt": "How to Process Large JSON Files in Python With ijson"
+          }
+        ]
+      },
+      "relevance": {
+        "level": "high",
+        "reason": "Python data-processing technique; provisional relevance based on newsletter listing."
+      },
+      "summary": {
+        "scope": "newsletter_only",
+        "takeaway": "The newsletter recommends a tutorial on streaming large JSON files with ijson.",
+        "findings": [
+          "The listing credits Kanwal Mehreen."
+        ],
+        "practical_takeaways": [],
+        "limitations": [
+          "This example does not claim to have retrieved or summarized the full article."
+        ],
+        "evidence": [
+          {
+            "record_id": "26e54d29-3746-5da2-987e-714b282f92bc",
+            "locator": "L8; Python & Data Tools",
+            "excerpt": "How to Process Large JSON Files in Python With ijson"
+          }
+        ],
+        "generation": {
+          "engine": "human",
+          "provider": null,
+          "model": null,
+          "prompt_version": null,
+          "policy_version": "1.0.0",
+          "input_sha256": [
+            "a289a50ecd83f01ed5e8dbd7b1bcb81f55ab8bb7a86503ef200cbfad356ae209"
+          ],
+          "created_at": "2026-10-29T00:06:36Z"
+        }
+      },
+      "reading_state": "pending",
+      "queue_state": "inbox",
+      "deep_dive": {
+        "status": "not_requested",
+        "output_paths": [],
+        "summary": null
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "158daf31-d7f6-5ff6-9c58-5dc60e6e8cba",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "title": "Streaming large JSON documents",
+      "article_ids": [
+        "df5199f0-79e4-5aec-878f-e65e016c930f"
+      ],
+      "category": "how_to",
+      "tags": [
+        "python",
+        "data-engineering"
+      ],
+      "summary": null,
+      "queue_state": "inbox"
+    }
+  ],
+  "events": [
+    {
+      "id": "c722fff1-71d9-55e7-acf4-df3e99cff825",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "title": "The Agentic Operating Model",
+      "organizer": "LangChain",
+      "event_kind": "webinar",
+      "attendance_mode": "live",
+      "source_message_ids": [
+        "c11d162f-a28a-5c0f-8bec-935ae4c7c71e"
+      ],
+      "tags": [
+        "agents",
+        "governance"
+      ],
+      "description": "Email invitation covering agent ownership, development lifecycle, evaluation, governance, observability, and feedback loops.",
+      "registration_url": null,
+      "recording_url": null,
+      "recording_availability": "promised_to_registrants",
+      "original_schedule_text": "Oct 29; 11:00–12:00 CET; 10:00–11:00 GMT",
+      "source_timezone": "CET",
+      "starts_at": "2026-10-29T11:00:00+01:00",
+      "ends_at": "2026-10-29T12:00:00+01:00",
+      "schedule_status": "email_only",
+      "sponsorship": {
+        "status": "unknown",
+        "sponsor_name": null,
+        "evidence": []
+      },
+      "evidence": [
+        {
+          "record_id": "c11d162f-a28a-5c0f-8bec-935ae4c7c71e",
+          "locator": "Event date/time block; L2-L4",
+          "excerpt": "and we'll send you the recording."
+        }
+      ],
+      "intent": "candidate",
+      "registration_status": "unknown",
+      "calendar_export_path": null
+    }
+  ],
+  "relationships": [
+    {
+      "id": "7c4fdde3-e998-5b58-86f2-acdf9da97984",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "subject_id": "df5199f0-79e4-5aec-878f-e65e016c930f",
+      "predicate": "about",
+      "object_id": "158daf31-d7f6-5ff6-9c58-5dc60e6e8cba",
+      "origin": "human",
+      "confidence": null,
+      "evidence": [
+        {
+          "record_id": "26e54d29-3746-5da2-987e-714b282f92bc",
+          "locator": "L8; Python & Data Tools",
+          "excerpt": "How to Process Large JSON Files in Python With ijson"
+        }
+      ],
+      "generation": null
+    }
+  ],
+  "notes": [
+    {
+      "id": "de5f2cc7-d04a-50ab-8998-27c4e84e17dc",
+      "created_at": "2026-10-29T00:06:36Z",
+      "updated_at": "2026-10-29T00:06:36Z",
+      "target_ids": [
+        "df5199f0-79e4-5aec-878f-e65e016c930f"
+      ],
+      "body_markdown": "Illustrative personal note: assess whether this technique fits a future data-import task. This is example content, not an inferred user preference.",
+      "tags": [
+        "python"
+      ],
+      "owner": "user"
+    }
+  ],
+  "runs": [],
+  "editions": []
+}

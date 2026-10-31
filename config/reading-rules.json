@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "paywalls": {
+    "known_domains": ["reuters.com", "wsj.com", "bloomberg.com"],
+    "article_fetch": "skip_known_domains_and_stop_at_detected_gates",
+    "summary_scope": "newsletter_only",
+    "briefing_eligibility": "include_if_relevant",
+    "retry_policy": "do_not_retry"
+  },
+  "http": {
+    "scope": "all_senders",
+    "primary": "requests",
+    "fallback": "curl_cffi_chrome"
+  },
+  "papers": {
+    "domains": ["arxiv.org"],
+    "content_kind": "paper",
+    "reader_target": "abstract_landing_page",
+    "required_artifact_fields": ["abstract", "pdf_url"],
+    "pdf_reading": "not_required"
+  }
+}

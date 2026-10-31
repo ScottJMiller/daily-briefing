@@ -1,0 +1,312 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "dataset_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "const": "America/New_York"
+    },
+    "private_data_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotation_notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sender_address": {
+            "type": "string",
+            "format": "email"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "raw_path": {
+            "type": "string",
+            "pattern": "^evaluation/private/[a-z0-9-]+\\.(eml|json)$"
+          },
+          "raw_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "normalized_path": {
+            "type": "string",
+            "pattern": "^evaluation/private/[a-z0-9-]+\\.(eml|json)$"
+          },
+          "normalized_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "link_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "annotation_scope": {
+            "enum": [
+              "targeted",
+              "exhaustive_editorial_links"
+            ]
+          },
+          "article_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anchor_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^L[1-9][0-9]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "title_prefix": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected_author": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "suggested_category": {
+                  "enum": [
+                    "news",
+                    "analysis",
+                    "how_to",
+                    "tools"
+                  ]
+                }
+              },
+              "required": [
+                "anchor_ids",
+                "title_prefix"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "event_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anchor_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^L[1-9][0-9]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "title_prefix": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attendance_mode": {
+                  "enum": [
+                    "live",
+                    "on_demand",
+                    "hybrid",
+                    "unknown"
+                  ]
+                },
+                "source_date_text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expected_starts_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expected_ends_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expected_local_start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "expected_local_end": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "recording_availability": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "schedule_status": {
+                  "enum": [
+                    "unknown",
+                    "email_only",
+                    "confirmed",
+                    "changed",
+                    "cancelled"
+                  ]
+                }
+              },
+              "required": [
+                "anchor_ids",
+                "title_prefix",
+                "attendance_mode"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "must_not_promote_as_editorial": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^L[1-9][0-9]*$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "review_checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "source_id",
+          "sender_address",
+          "sent_at",
+          "subject",
+          "raw_path",
+          "raw_sha256",
+          "normalized_path",
+          "normalized_sha256",
+          "link_count",
+          "annotation_scope",
+          "article_groups",
+          "event_groups",
+          "must_not_promote_as_editorial",
+          "review_checks"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 16,
+      "uniqueItems": true
+    },
+    "cross_fixture_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "same_event_coverage",
+              "repeated_event"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fixture_key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor_id": {
+                  "type": "string",
+                  "pattern": "^L[1-9][0-9]*$"
+                }
+              },
+              "required": [
+                "fixture_key",
+                "anchor_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          },
+          "expectation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "kind",
+          "label",
+          "members",
+          "expectation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "name",
+    "captured_at",
+    "timezone",
+    "private_data_notice",
+    "annotation_notes",
+    "fixtures",
+    "cross_fixture_checks"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:daily-briefing:evaluation:1.0.0",
+  "title": "Initial evaluation manifest"
+}

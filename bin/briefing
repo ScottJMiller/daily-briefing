@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+briefing_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "$briefing_root/.venv/bin/python" -m briefing "$@"

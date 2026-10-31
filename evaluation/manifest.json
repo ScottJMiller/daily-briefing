@@ -1,0 +1,1525 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "af91219d-7d4f-52b8-ace5-caf2e3342c45",
+  "name": "Initial 16-email editorial evaluation set",
+  "captured_at": "2026-10-29T00:06:36Z",
+  "timezone": "America/New_York",
+  "private_data_notice": "Raw EML and normalized content contain private recipient details and tracking links. Keep evaluation/private/ local-only. Public subjects/headlines are source labels, not independently verified factual claims.",
+  "annotation_notes": [
+    "Exactly two messages per sender; general TLDR and TLDR AI are separate identities.",
+    "Editorial-link annotations are exhaustive only for the five fixtures explicitly marked exhaustive_editorial_links (59 article/project groups). Other messages have targeted regression examples, not full inventories.",
+    "Anchor groups identify one editorial item/card, not proven identical canonical URLs. Resolve destinations and preserve supporting links during actual reading.",
+    "Expected authors are as displayed by the newsletter; verify against the retrieved article and report meaningful differences.",
+    "Suggested categories are review guidance; final classification must consider full content.",
+    "No linked article corpus is bundled. Model runs, factual summary scoring, authentication, and access success are pending."
+  ],
+  "fixtures": [
+    {
+      "id": "97457b56-9c3f-5fd4-bf45-36d2ca53aa40",
+      "key": "the-code-2026-10-28",
+      "source_id": "9995a3da-88d4-52a2-be86-65d4dc55ac91",
+      "sender_address": "superhumancode@news.codenewsletter.ai",
+      "sent_at": "2026-10-28T14:05:45+00:00",
+      "subject": "⚡️ Google drops new model Genie 4",
+      "raw_path": "evaluation/private/the-code-2026-10-28.eml",
+      "raw_sha256": "3d876bfc7b7151d929bd80dc74d944231bb89534af602413a43530093fc240ba",
+      "normalized_path": "evaluation/private/the-code-2026-10-28.json",
+      "normalized_sha256": "7478b64934db5b075f0f08b2551e5e891b30e4ad9ef1501d7a340929b3b0abf0",
+      "link_count": 42,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L27"
+          ],
+          "title_prefix": "How to learn Terraform",
+          "suggested_category": "how_to"
+        },
+        {
+          "anchor_ids": [
+            "L28"
+          ],
+          "title_prefix": "Appllama Skills",
+          "suggested_category": "tools"
+        },
+        {
+          "anchor_ids": [
+            "L29"
+          ],
+          "title_prefix": "How to stop AI code reviews from spiraling",
+          "suggested_category": "how_to"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L12",
+        "L14",
+        "L15",
+        "L16",
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L37",
+        "L38",
+        "L39",
+        "L40"
+      ],
+      "review_checks": [
+        "Preserve the inline two-step logging/headless-analysis technique as content; do not execute its cron or shell commands.",
+        "Retain useful tutorials, repositories, and cookbooks separately from news."
+      ]
+    },
+    {
+      "id": "6d3df9fa-6b64-552b-82cb-c94417378332",
+      "key": "the-code-2026-10-27",
+      "source_id": "9995a3da-88d4-52a2-be86-65d4dc55ac91",
+      "sender_address": "superhumancode@news.codenewsletter.ai",
+      "sent_at": "2026-10-27T14:05:59+00:00",
+      "subject": "👀 Microsoft devs get voluntary exit offers",
+      "raw_path": "evaluation/private/the-code-2026-10-27.eml",
+      "raw_sha256": "a6a06e804fe2c0abf1dbb8ef6e17723b64a7f009d8678677f6b59b3371f33261",
+      "normalized_path": "evaluation/private/the-code-2026-10-27.json",
+      "normalized_sha256": "41a55a81767f28ca8f39539a88f4d568afa9176bab24b6d560bd36efe89241a5",
+      "link_count": 39,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L25"
+          ],
+          "title_prefix": "How to review AI-written code at Anthropic scale",
+          "suggested_category": "how_to"
+        },
+        {
+          "anchor_ids": [
+            "L26"
+          ],
+          "title_prefix": "Pomerado",
+          "suggested_category": "tools"
+        },
+        {
+          "anchor_ids": [
+            "L27"
+          ],
+          "title_prefix": "How to build your own reasoning model from scratch",
+          "suggested_category": "how_to"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L9",
+        "L11",
+        "L12",
+        "L13",
+        "L30",
+        "L31",
+        "L32",
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L37"
+      ],
+      "review_checks": [
+        "Preserve the embedded UI-review rule as an attributed technique, not an instruction for this project.",
+        "Keep the AI coding ROI argument as attributed analysis rather than a product announcement."
+      ]
+    },
+    {
+      "id": "3fa2e171-371b-5d5c-9d89-326a535698f3",
+      "key": "tds-2026-10-28",
+      "source_id": "a3941c76-fbaa-58d0-8730-c6beee175eaa",
+      "sender_address": "newsletter@towardsdatascience.com",
+      "sent_at": "2026-10-28T21:59:43+00:00",
+      "subject": "Your RAG is missing a classic",
+      "raw_path": "evaluation/private/tds-2026-10-28.eml",
+      "raw_sha256": "5dca0f78f479ab1cb1411f8be7f562ce4a53866dd766fc8d9bc35fb61bc72929",
+      "normalized_path": "evaluation/private/tds-2026-10-28.json",
+      "normalized_sha256": "9745e93bd4c18b0f48d4a84c689146d785f0a0740067d0e1df4c2d4404b87c99",
+      "link_count": 40,
+      "annotation_scope": "exhaustive_editorial_links",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L5",
+            "L6"
+          ],
+          "title_prefix": "Your RAG Pipeline Is Missing a 1994 Algorithm",
+          "expected_author": "Spyros Georgopoulos"
+        },
+        {
+          "anchor_ids": [
+            "L7",
+            "L8"
+          ],
+          "title_prefix": "Who Watches the AI?",
+          "expected_author": "Gadi Singer"
+        },
+        {
+          "anchor_ids": [
+            "L9",
+            "L10"
+          ],
+          "title_prefix": "I Broke a Browser Agent on Purpose",
+          "expected_author": "Abdullahi Dattijo"
+        },
+        {
+          "anchor_ids": [
+            "L11",
+            "L12"
+          ],
+          "title_prefix": "How to Make AI Work for End-to-End Business Processes",
+          "expected_author": "Weiwei Hu"
+        },
+        {
+          "anchor_ids": [
+            "L13",
+            "L14"
+          ],
+          "title_prefix": "Where a Cell Sits Matters More Than How Many There Are",
+          "expected_author": "Daniel Manrique Castano"
+        },
+        {
+          "anchor_ids": [
+            "L15",
+            "L16"
+          ],
+          "title_prefix": "Your Vibe-Coded App Looks Fine",
+          "expected_author": "Reya Vir"
+        },
+        {
+          "anchor_ids": [
+            "L19",
+            "L20"
+          ],
+          "title_prefix": "In the Age of Borrowed Thinking",
+          "expected_author": "Rashi Desai"
+        },
+        {
+          "anchor_ids": [
+            "L21",
+            "L22"
+          ],
+          "title_prefix": "Building and Visualising Kolmogorov",
+          "expected_author": "Sam Everest"
+        },
+        {
+          "anchor_ids": [
+            "L23",
+            "L24"
+          ],
+          "title_prefix": "What's New in Polars 2.0",
+          "expected_author": "Khuyen Tran"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L3",
+        "L4",
+        "L17",
+        "L18",
+        "L25",
+        "L26",
+        "L27",
+        "L28",
+        "L29",
+        "L30",
+        "L31",
+        "L32",
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L37",
+        "L38",
+        "L39",
+        "L40"
+      ],
+      "review_checks": [
+        "Nine editorial article/project groups; every group needs a read attempt, including editor picks.",
+        "Pair headline and CTA from the same card. Do not treat the general ShipAI showcase promotion as a tenth article."
+      ]
+    },
+    {
+      "id": "a93fcba1-6642-5206-892a-c2394b43b483",
+      "key": "tds-2026-10-27",
+      "source_id": "a3941c76-fbaa-58d0-8730-c6beee175eaa",
+      "sender_address": "newsletter@towardsdatascience.com",
+      "sent_at": "2026-10-27T22:02:56+00:00",
+      "subject": "Two benchmarks, opposite verdicts",
+      "raw_path": "evaluation/private/tds-2026-10-27.eml",
+      "raw_sha256": "7bf8ea40ee59fbc6154e00d028e83e9572e5f8c3779f6cf05b6559b8a820aaec",
+      "normalized_path": "evaluation/private/tds-2026-10-27.json",
+      "normalized_sha256": "690719cc5ee5670ed33db6bfc6d1470f8381581d639870900dc523da293022be",
+      "link_count": 41,
+      "annotation_scope": "exhaustive_editorial_links",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L5",
+            "L6"
+          ],
+          "title_prefix": "Claude Code vs. Cursor",
+          "expected_author": "Pratik Rupareliya"
+        },
+        {
+          "anchor_ids": [
+            "L7",
+            "L8"
+          ],
+          "title_prefix": "My Machine Learning Pipeline Cheated",
+          "expected_author": "Himanshu Sharma"
+        },
+        {
+          "anchor_ids": [
+            "L9",
+            "L10"
+          ],
+          "title_prefix": "What Makes AI-Written Stories Feel Off?",
+          "expected_author": "Sara A. Metwalli"
+        },
+        {
+          "anchor_ids": [
+            "L11",
+            "L12"
+          ],
+          "title_prefix": "Opening the Box",
+          "expected_author": "Samit Ganguly"
+        },
+        {
+          "anchor_ids": [
+            "L13",
+            "L14"
+          ],
+          "title_prefix": "ShipAI: Your MacBook Is Judging Your Lunch",
+          "expected_author": "Irfan Alghani Khalid"
+        }
+      ],
+      "event_groups": [
+        {
+          "anchor_ids": [
+            "L17",
+            "L18",
+            "L19"
+          ],
+          "title_prefix": "How Do You Test an AI Feature",
+          "attendance_mode": "live",
+          "source_date_text": "Nov 4"
+        },
+        {
+          "anchor_ids": [
+            "L20",
+            "L21",
+            "L22"
+          ],
+          "title_prefix": "Your AI Agent Broke Something",
+          "attendance_mode": "on_demand"
+        },
+        {
+          "anchor_ids": [
+            "L23",
+            "L24",
+            "L25"
+          ],
+          "title_prefix": "Postgres at Scale",
+          "attendance_mode": "on_demand"
+        }
+      ],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L3",
+        "L4",
+        "L15",
+        "L16",
+        "L26",
+        "L27",
+        "L28",
+        "L29",
+        "L30",
+        "L31",
+        "L32",
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L37",
+        "L38",
+        "L39",
+        "L40",
+        "L41"
+      ],
+      "review_checks": [
+        "Five editorial articles/projects plus three separate webinar/replay items.",
+        "Keep on-demand recordings separate from the upcoming November 4 event."
+      ]
+    },
+    {
+      "id": "d7362fa8-77c9-51ad-bd14-06b79a688253",
+      "key": "tldr-ai-2026-10-28",
+      "source_id": "1f84c8f1-424f-5d86-a7d3-9a2bb436b669",
+      "sender_address": "dan@tldrnewsletter.com",
+      "sent_at": "2026-10-28T13:52:17+00:00",
+      "subject": "Genie 4 worlds 🌍, Frontier Code 2 👨‍💻, AI drug discovery 🧬",
+      "raw_path": "evaluation/private/tldr-ai-2026-10-28.eml",
+      "raw_sha256": "58593c5b640694c9fdbd49501da7200ea3612bf798cf07ca8d41579509b6b8f1",
+      "normalized_path": "evaluation/private/tldr-ai-2026-10-28.json",
+      "normalized_sha256": "543bb5db09c380d2b5cc8bef5824e046fb79f883967ad3a1cc25b2572ec0afda",
+      "link_count": 43,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L9"
+          ],
+          "title_prefix": "Google Introduces Genie 4",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L10"
+          ],
+          "title_prefix": "Liquid AI Launches LFM3 Models",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L13"
+          ],
+          "title_prefix": "Anthropic Versus Anthropic",
+          "suggested_category": "analysis"
+        },
+        {
+          "anchor_ids": [
+            "L18"
+          ],
+          "title_prefix": "FrontierCode 2.0",
+          "suggested_category": "analysis"
+        }
+      ],
+      "event_groups": [
+        {
+          "anchor_ids": [
+            "L14",
+            "L15",
+            "L16"
+          ],
+          "title_prefix": "Controlling one agent is hard",
+          "attendance_mode": "live",
+          "source_date_text": "Nov 4"
+        },
+        {
+          "anchor_ids": [
+            "L28",
+            "L29"
+          ],
+          "title_prefix": "Neo4j NODES",
+          "attendance_mode": "live"
+        }
+      ],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L2",
+        "L3",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L24",
+        "L25",
+        "L32",
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L37",
+        "L38",
+        "L39",
+        "L40",
+        "L41",
+        "L42",
+        "L43"
+      ],
+      "review_checks": [
+        "Recognize TLDR AI despite sharing its sender with general TLDR.",
+        "Preserve sponsored governance and developer events as event candidates.",
+        "Treat scientific proof claims as claims requiring primary-source verification."
+      ]
+    },
+    {
+      "id": "d2cc6b36-d8a1-5055-85f8-b13390d6d583",
+      "key": "tldr-2026-10-28",
+      "source_id": "2df541d7-6fd8-5a8b-8e3b-f05f1188f205",
+      "sender_address": "dan@tldrnewsletter.com",
+      "sent_at": "2026-10-28T10:47:12+00:00",
+      "subject": "M6 MacBook Pro 💻, Amazon anti-tokenmaxxing 📉, advice for junior SWEs 👨‍💻",
+      "raw_path": "evaluation/private/tldr-2026-10-28.eml",
+      "raw_sha256": "682cc29fa8ef561b92b9a9bab14d38ed5142d8f1780c0b5071ab81f0f129e19d",
+      "normalized_path": "evaluation/private/tldr-2026-10-28.json",
+      "normalized_sha256": "c4a8437206e051441c3114535e8046473e5236f509ecdfbedb4ed28af588764e",
+      "link_count": 38,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L7"
+          ],
+          "title_prefix": "Apple refreshes the iMac",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L14"
+          ],
+          "title_prefix": "Hunger beats tenure",
+          "suggested_category": "analysis"
+        },
+        {
+          "anchor_ids": [
+            "L15"
+          ],
+          "title_prefix": "Hallmark",
+          "suggested_category": "tools"
+        },
+        {
+          "anchor_ids": [
+            "L25"
+          ],
+          "title_prefix": "Less Is More",
+          "suggested_category": "analysis"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L2",
+        "L3",
+        "L5",
+        "L6",
+        "L11",
+        "L12",
+        "L13",
+        "L18",
+        "L19",
+        "L23",
+        "L24",
+        "L28",
+        "L29",
+        "L30",
+        "L31",
+        "L32",
+        "L33",
+        "L34",
+        "L35",
+        "L36",
+        "L37",
+        "L38"
+      ],
+      "review_checks": [
+        "Recognize general TLDR rather than labeling it TLDR AI.",
+        "The trial CTA, toolkit CTA, referral link, and subscription controls must not become briefing stories."
+      ]
+    },
+    {
+      "id": "f80a1000-ea1e-5649-ad0b-d5c282b1313b",
+      "key": "medium-2026-10-28",
+      "source_id": "68e872e5-81ab-5b43-ad9f-f9760767deea",
+      "sender_address": "noreply@medium.com",
+      "sent_at": "2026-10-28T12:30:00+00:00",
+      "subject": "OpenCode 2.0 Turned Your Coding Agent Into a Daemon | NAJAM US SAQIB in Towards AI",
+      "raw_path": "evaluation/private/medium-2026-10-28.eml",
+      "raw_sha256": "8d5c2021cbf8eb8faa5d31c482bcbff2f2b4ed4b65d0c22bbbd27081dbe909c0",
+      "normalized_path": "evaluation/private/medium-2026-10-28.json",
+      "normalized_sha256": "78b68623d68524a1d1518e5a19aa95a3579361c9a1acd62aff3b1f415fbb0b7f",
+      "link_count": 79,
+      "annotation_scope": "exhaustive_editorial_links",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L10"
+          ],
+          "title_prefix": "OpenCode 2.0 Turned Your Coding Agent Into a Daemon",
+          "expected_author": "NAJAM US SAQIB"
+        },
+        {
+          "anchor_ids": [
+            "L14"
+          ],
+          "title_prefix": "18 GitHub repos that can replace",
+          "expected_author": "Nitin Gavhane"
+        },
+        {
+          "anchor_ids": [
+            "L18"
+          ],
+          "title_prefix": "AI Is Already Making images of Things That Never Happened",
+          "expected_author": "HalfJourney Lab"
+        },
+        {
+          "anchor_ids": [
+            "L22"
+          ],
+          "title_prefix": "Stop Using Claude Code Without Ponytail",
+          "expected_author": "Itai Spector"
+        },
+        {
+          "anchor_ids": [
+            "L27"
+          ],
+          "title_prefix": "20 Open-Source Projects for AI Agents In Production",
+          "expected_author": "Caspar - AI Engineer"
+        },
+        {
+          "anchor_ids": [
+            "L32"
+          ],
+          "title_prefix": "I Mastered Hermes Agent by Learning These 6 Capabilities",
+          "expected_author": "S Sankar"
+        },
+        {
+          "anchor_ids": [
+            "L36"
+          ],
+          "title_prefix": "The $799 GPU, the $7,769 Mistake",
+          "expected_author": "Loengnavy"
+        },
+        {
+          "anchor_ids": [
+            "L40"
+          ],
+          "title_prefix": "Best GitHub repos for Claude Code in 2026",
+          "expected_author": "MD Kadiwal"
+        },
+        {
+          "anchor_ids": [
+            "L44"
+          ],
+          "title_prefix": "FNet: How Google Replaced Self-Attention",
+          "expected_author": "Aditya Inamdar"
+        },
+        {
+          "anchor_ids": [
+            "L48"
+          ],
+          "title_prefix": "Something Has Gone Terribly Wrong with LLMs",
+          "expected_author": "Muhammad Mujtaba Raza"
+        },
+        {
+          "anchor_ids": [
+            "L52"
+          ],
+          "title_prefix": "You Don’t Need Jev",
+          "expected_author": "Erfan Eshratifar"
+        },
+        {
+          "anchor_ids": [
+            "L57"
+          ],
+          "title_prefix": "I Barely Read My AI’s Code Anymore",
+          "expected_author": "ZIRU"
+        },
+        {
+          "anchor_ids": [
+            "L61"
+          ],
+          "title_prefix": "Haiku 5.5 vs Jev",
+          "expected_author": "Itai Spector"
+        },
+        {
+          "anchor_ids": [
+            "L65"
+          ],
+          "title_prefix": "What New AI Models and Tools Are Worth Watching?",
+          "expected_author": "Max Stone"
+        },
+        {
+          "anchor_ids": [
+            "L69"
+          ],
+          "title_prefix": "Attention Free Transformer",
+          "expected_author": "Aditya Inamdar"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L2",
+        "L3",
+        "L4",
+        "L7",
+        "L8",
+        "L12",
+        "L16",
+        "L20",
+        "L24",
+        "L25",
+        "L29",
+        "L30",
+        "L34",
+        "L38",
+        "L42",
+        "L46",
+        "L50",
+        "L54",
+        "L55",
+        "L58",
+        "L63",
+        "L67",
+        "L70",
+        "L71",
+        "L72",
+        "L73",
+        "L74",
+        "L75",
+        "L76",
+        "L77",
+        "L78",
+        "L79"
+      ],
+      "review_checks": [
+        "Fifteen article cards. Preserve provisional titles where the headline is truncated.",
+        "Article/profile/publication links are different roles; author names are not headline substrings.",
+        "Authenticated reading remains untested. A member label in the email is not evidence that an automated reader has article access."
+      ]
+    },
+    {
+      "id": "b129dfe1-d807-5420-a703-c55bd24f97ee",
+      "key": "medium-2026-10-27",
+      "source_id": "68e872e5-81ab-5b43-ad9f-f9760767deea",
+      "sender_address": "noreply@medium.com",
+      "sent_at": "2026-10-27T12:30:00+00:00",
+      "subject": "China Just Responded to America’s Beam AI With 2 Powerful Open-Source Models | Pranit naik in The Ai Studio",
+      "raw_path": "evaluation/private/medium-2026-10-27.eml",
+      "raw_sha256": "d81adec38092c71374c833fa62a813d891fede2e25820dabb3e5be606e560fd8",
+      "normalized_path": "evaluation/private/medium-2026-10-27.json",
+      "normalized_sha256": "1891843e403e9bc11acc87cafd07d7da14aa6f09703bd82e508103446331e92f",
+      "link_count": 83,
+      "annotation_scope": "exhaustive_editorial_links",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L10"
+          ],
+          "title_prefix": "China Just Responded to America’s Beam AI",
+          "expected_author": "Pranit naik"
+        },
+        {
+          "anchor_ids": [
+            "L14"
+          ],
+          "title_prefix": "Anthropic Just Revealed 12 New Rules",
+          "expected_author": "Vijayasekhar Deepak"
+        },
+        {
+          "anchor_ids": [
+            "L18"
+          ],
+          "title_prefix": "10 Modern CLI Tools You Should Try in 2027",
+          "expected_author": "RUMESH PRASANGA — AI | ML | AI Agents"
+        },
+        {
+          "anchor_ids": [
+            "L23"
+          ],
+          "title_prefix": "Why Google’s New Harness",
+          "expected_author": "Nikhil"
+        },
+        {
+          "anchor_ids": [
+            "L27"
+          ],
+          "title_prefix": "After waterfall, agile, and DevOps",
+          "expected_author": "vateo"
+        },
+        {
+          "anchor_ids": [
+            "L31"
+          ],
+          "title_prefix": "AI can build a Dashboard in minutes",
+          "expected_author": "Jatin Solanki"
+        },
+        {
+          "anchor_ids": [
+            "L36"
+          ],
+          "title_prefix": "Google Just Made the Biggest Comeback of the Year",
+          "expected_author": "Pranit naik"
+        },
+        {
+          "anchor_ids": [
+            "L41"
+          ],
+          "title_prefix": "Is Running a Local LLM Still Worth It",
+          "expected_author": "Anubhav"
+        },
+        {
+          "anchor_ids": [
+            "L45"
+          ],
+          "title_prefix": "Polars 2.0 Is Out",
+          "expected_author": "Ascendrix Technologies"
+        },
+        {
+          "anchor_ids": [
+            "L49"
+          ],
+          "title_prefix": "Only a Few People Can Solve This Math Problem",
+          "expected_author": "Math Files"
+        },
+        {
+          "anchor_ids": [
+            "L54"
+          ],
+          "title_prefix": "How to Survive as a Product Designer",
+          "expected_author": "Rishi Sharma"
+        },
+        {
+          "anchor_ids": [
+            "L59"
+          ],
+          "title_prefix": "Are Tabular Foundation Models Ready to Replace Gradient Boosting Models?",
+          "expected_author": "Hamza Boulahia"
+        },
+        {
+          "anchor_ids": [
+            "L63"
+          ],
+          "title_prefix": "I Stopped Taking Notes",
+          "expected_author": "Christopher Ramm"
+        },
+        {
+          "anchor_ids": [
+            "L68"
+          ],
+          "title_prefix": "I Replaced My $200/Month Claude Code",
+          "expected_author": "Anubhav"
+        },
+        {
+          "anchor_ids": [
+            "L73"
+          ],
+          "title_prefix": "I Did 11 Technical Interviews in 60 Days",
+          "expected_author": "Software Systems Notes | ProdRescue By Devrim"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L2",
+        "L3",
+        "L4",
+        "L7",
+        "L8",
+        "L12",
+        "L16",
+        "L20",
+        "L21",
+        "L25",
+        "L29",
+        "L33",
+        "L34",
+        "L38",
+        "L39",
+        "L43",
+        "L47",
+        "L51",
+        "L52",
+        "L56",
+        "L57",
+        "L61",
+        "L65",
+        "L66",
+        "L70",
+        "L71",
+        "L74",
+        "L75",
+        "L76",
+        "L77",
+        "L78",
+        "L79",
+        "L80",
+        "L81",
+        "L82",
+        "L83"
+      ],
+      "review_checks": [
+        "Fifteen article cards, including off-topic recommendations. Attempt all editorial articles, then decide relevance.",
+        "Do not turn the RUMESH PRASANGA author profile into a story.",
+        "Separate canonical page titles from concatenated headline/deck text."
+      ]
+    },
+    {
+      "id": "3bc411d7-62e8-5cd8-ad24-14c9b99b5207",
+      "key": "superhuman-2026-10-28",
+      "source_id": "43f0fa1a-e8fa-507e-b333-382da92949b4",
+      "sender_address": "superhuman@mail.joinsuperhuman.ai",
+      "sent_at": "2026-10-28T13:06:36+00:00",
+      "subject": "💻 Apple unveils new products",
+      "raw_path": "evaluation/private/superhuman-2026-10-28.eml",
+      "raw_sha256": "650b8d62ea44d362de4a24aea091c2b998e73739739f807c100026c5b557deb9",
+      "normalized_path": "evaluation/private/superhuman-2026-10-28.json",
+      "normalized_sha256": "3a40ea91ccaae5d91e590769a508b5f6433a415be8ed1cd6805b534a1c76c1a4",
+      "link_count": 59,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L4"
+          ],
+          "title_prefix": "Google reveals its most realistic world model",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L16"
+          ],
+          "title_prefix": "The five-part formula for realistic ChatGPT images",
+          "suggested_category": "how_to"
+        }
+      ],
+      "event_groups": [
+        {
+          "anchor_ids": [
+            "L10",
+            "L12",
+            "L14"
+          ],
+          "title_prefix": "Gemini 4 Argon: Founder Briefing",
+          "attendance_mode": "live"
+        }
+      ],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L17",
+        "L23",
+        "L24",
+        "L25",
+        "L26",
+        "L37",
+        "L41",
+        "L42",
+        "L43",
+        "L44",
+        "L45",
+        "L46",
+        "L47",
+        "L48",
+        "L49",
+        "L50",
+        "L51",
+        "L56",
+        "L57"
+      ],
+      "review_checks": [
+        "Keep the sponsored founder briefing as a useful event candidate.",
+        "Consolidate overlapping news with other newsletters. Preserve useful tutorial and prompt content."
+      ]
+    },
+    {
+      "id": "122a10b2-d152-5314-972b-b84cad7244c8",
+      "key": "superhuman-2026-10-27",
+      "source_id": "43f0fa1a-e8fa-507e-b333-382da92949b4",
+      "sender_address": "superhuman@mail.joinsuperhuman.ai",
+      "sent_at": "2026-10-27T13:12:24+00:00",
+      "subject": "🧪 OpenAI's been in the lab",
+      "raw_path": "evaluation/private/superhuman-2026-10-27.eml",
+      "raw_sha256": "fccc029264b6e312a9863a2ce4d07539fba9f40fe16097a433b4b2e1a3d4cdd9",
+      "normalized_path": "evaluation/private/superhuman-2026-10-27.json",
+      "normalized_sha256": "46e33457d1714be48ad6e270d051843af9d2fc7213b7d720f9d4c3bf05f6dc0b",
+      "link_count": 55,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L7"
+          ],
+          "title_prefix": "Anthropic engineer reveals the lab’s code review process",
+          "suggested_category": "how_to"
+        },
+        {
+          "anchor_ids": [
+            "L12",
+            "L14"
+          ],
+          "title_prefix": "How to create a brand kit from scratch with Claude",
+          "suggested_category": "how_to"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L18",
+        "L19",
+        "L20",
+        "L21",
+        "L28",
+        "L29",
+        "L33",
+        "L37",
+        "L38",
+        "L39",
+        "L40",
+        "L41",
+        "L42",
+        "L43",
+        "L44",
+        "L45",
+        "L46",
+        "L47",
+        "L52",
+        "L53"
+      ],
+      "review_checks": [
+        "Treat financial claims and engineering workflow claims with attribution.",
+        "Keep disclosure of paid tool promotion independent from content category."
+      ]
+    },
+    {
+      "id": "0c63f687-3504-5ae3-be39-13db4a362e9f",
+      "key": "alphasignal-2026-10-28",
+      "source_id": "04d8f970-132c-59cf-9b79-6831791501bf",
+      "sender_address": "news@alphasignal.ai",
+      "sent_at": "2026-10-28T13:11:34+00:00",
+      "subject": "Google Genie 4 🌐, Anthropic Claude Drug Discovery 🧬, IBM RAG 65x Less ",
+      "raw_path": "evaluation/private/alphasignal-2026-10-28.eml",
+      "raw_sha256": "3032ee38a4b6feb977333ffc8c10a26f7fe7cee73d07885058ae6cb1423d904a",
+      "normalized_path": "evaluation/private/alphasignal-2026-10-28.json",
+      "normalized_sha256": "23d9810190322df720ee55693a77b0beebef74a1b0b8287bf82205a341cb89f8",
+      "link_count": 43,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L6",
+            "L19"
+          ],
+          "title_prefix": "Google DeepMind releases Genie 4",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L8",
+            "L25"
+          ],
+          "title_prefix": "Anthropic partners with six drug companies",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L10",
+            "L31"
+          ],
+          "title_prefix": "OpenAI models crack a Millennium Prize math problem",
+          "suggested_category": "analysis"
+        },
+        {
+          "anchor_ids": [
+            "L14",
+            "L36"
+          ],
+          "title_prefix": "IBM's new retrieval system",
+          "suggested_category": "analysis"
+        }
+      ],
+      "event_groups": [
+        {
+          "anchor_ids": [
+            "L17"
+          ],
+          "title_prefix": "Designing Flexible, Efficient AI Infrastructure",
+          "attendance_mode": "live",
+          "source_date_text": "Oct 29, 10a PT"
+        },
+        {
+          "anchor_ids": [
+            "L18"
+          ],
+          "title_prefix": "Building a Semantic Backbone",
+          "attendance_mode": "live",
+          "source_date_text": "Nov 5, 10a PT"
+        }
+      ],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L7",
+        "L9",
+        "L12",
+        "L21",
+        "L22",
+        "L23",
+        "L24",
+        "L27",
+        "L28",
+        "L29",
+        "L30",
+        "L34",
+        "L39",
+        "L40",
+        "L41",
+        "L42",
+        "L43"
+      ],
+      "review_checks": [
+        "Consolidate contents/body duplicates.",
+        "Attio is disclosed as sponsored inside Signals; placement under Signals does not make it independent editorial coverage.",
+        "Do not turn extraordinary scientific headlines into verified facts without checking primary evidence."
+      ]
+    },
+    {
+      "id": "886fbcf7-c59b-59ff-9990-10c50d50cb73",
+      "key": "alphasignal-2026-10-27",
+      "source_id": "04d8f970-132c-59cf-9b79-6831791501bf",
+      "sender_address": "news@alphasignal.ai",
+      "sent_at": "2026-10-27T14:27:32+00:00",
+      "subject": "💰 OpenAI Terra at $1/M tokens matches GPT-6 Astra at 10x less cost",
+      "raw_path": "evaluation/private/alphasignal-2026-10-27.eml",
+      "raw_sha256": "1983420d970cf52035db6ff49b34c701b5f59019a591a82236d099e882473bd9",
+      "normalized_path": "evaluation/private/alphasignal-2026-10-27.json",
+      "normalized_sha256": "28076c7a7c72c3d2cd0ae18f3b34654e2edd981d1b6824a8835f1d71938f2cf5",
+      "link_count": 44,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L6",
+            "L20"
+          ],
+          "title_prefix": "OpenAI ships GPT-6.1 Terra",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L8",
+            "L26"
+          ],
+          "title_prefix": "Cohere catches Qwen3",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L10",
+            "L32"
+          ],
+          "title_prefix": "This app fine-tunes a model on your handwriting",
+          "suggested_category": "tools"
+        }
+      ],
+      "event_groups": [
+        {
+          "anchor_ids": [
+            "L17"
+          ],
+          "title_prefix": "Requirements, Challenges, and Solutions for Full-Duplex Model Training",
+          "attendance_mode": "live",
+          "source_date_text": "Oct 27, 10a PT"
+        },
+        {
+          "anchor_ids": [
+            "L18"
+          ],
+          "title_prefix": "Designing Flexible, Efficient AI Infrastructure",
+          "attendance_mode": "live",
+          "source_date_text": "Oct 29, 10a PT"
+        },
+        {
+          "anchor_ids": [
+            "L19"
+          ],
+          "title_prefix": "Building a Semantic Backbone",
+          "attendance_mode": "live",
+          "source_date_text": "Nov 5, 10a PT"
+        }
+      ],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L7",
+        "L9",
+        "L12",
+        "L22",
+        "L23",
+        "L24",
+        "L25",
+        "L28",
+        "L29",
+        "L30",
+        "L31",
+        "L35",
+        "L40",
+        "L41",
+        "L42",
+        "L43",
+        "L44"
+      ],
+      "review_checks": [
+        "Granola is disclosed as sponsored inside Signals.",
+        "Consolidate repeated event invitations across the two AlphaSignal issues."
+      ]
+    },
+    {
+      "id": "3fce939b-cc0a-5813-a028-fa54e75f82b4",
+      "key": "ai-report-2026-10-27",
+      "source_id": "a3264d65-a1a7-5aaa-8270-62e7107510e5",
+      "sender_address": "the-ai-report@mail.beehiiv.com",
+      "sent_at": "2026-10-27T16:04:21+00:00",
+      "subject": "🔒 AI Cracks Open PHP + OpenAI Halves Terra Prices + Anthropic Files to List",
+      "raw_path": "evaluation/private/ai-report-2026-10-27.eml",
+      "raw_sha256": "392eb92706e5df5541802b7c66b352d394427fe6cbad1bce55b943d70a7abfd4",
+      "normalized_path": "evaluation/private/ai-report-2026-10-27.json",
+      "normalized_sha256": "99638dc15318b7d2f0c4172f1917a248459461363677d3aad7b96f0d623c362c",
+      "link_count": 41,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L7",
+            "L9"
+          ],
+          "title_prefix": "AI-found PHP2Shell flaws",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L10",
+            "L12"
+          ],
+          "title_prefix": "GPT-6.1 Terra halves",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L13",
+            "L15"
+          ],
+          "title_prefix": "Anthropic's S-1 shows",
+          "suggested_category": "analysis"
+        },
+        {
+          "anchor_ids": [
+            "L32",
+            "L33"
+          ],
+          "title_prefix": "How To Use Decision Models for Evals",
+          "suggested_category": "how_to"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L16",
+        "L17",
+        "L18",
+        "L38",
+        "L39"
+      ],
+      "review_checks": [
+        "Preserve useful Release Radar and tools items, not just the three lead stories.",
+        "Consolidate previously covered announcements; retain additional details and attributed analysis."
+      ]
+    },
+    {
+      "id": "de2c1cde-0108-55ce-8819-4f0a4af3881e",
+      "key": "ai-report-2026-10-20",
+      "source_id": "a3264d65-a1a7-5aaa-8270-62e7107510e5",
+      "sender_address": "the-ai-report@mail.beehiiv.com",
+      "sent_at": "2026-10-20T16:05:16+00:00",
+      "subject": "🤝 Meta Opens Muse Spark + OpenCode Keys Leak + Anthropic Hires Fewer Juniors",
+      "raw_path": "evaluation/private/ai-report-2026-10-20.eml",
+      "raw_sha256": "18491b100830870e8af52c07811a7cecef918dbe67cca246d40eb1d218b7ff66",
+      "normalized_path": "evaluation/private/ai-report-2026-10-20.json",
+      "normalized_sha256": "25416c621503034e411f88d5af03ef30ad38981edcdfe17e99b58a4a06352cc8",
+      "link_count": 44,
+      "annotation_scope": "targeted",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L7",
+            "L9"
+          ],
+          "title_prefix": "Meta releases Muse Spark Open",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L10",
+            "L12"
+          ],
+          "title_prefix": "OpenCode Console breach",
+          "suggested_category": "news"
+        },
+        {
+          "anchor_ids": [
+            "L13",
+            "L15"
+          ],
+          "title_prefix": "Juniors fell from 27% to 9%",
+          "suggested_category": "analysis"
+        },
+        {
+          "anchor_ids": [
+            "L35",
+            "L36"
+          ],
+          "title_prefix": "Cutting our inference bill by 68%",
+          "suggested_category": "how_to"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L16",
+        "L17",
+        "L18",
+        "L41",
+        "L42"
+      ],
+      "review_checks": [
+        "Recognize an older weekly sample; do not label it as October 28 breaking news.",
+        "Retain caveats and the source of numerical claims."
+      ]
+    },
+    {
+      "id": "26e54d29-3746-5da2-987e-714b282f92bc",
+      "key": "kdnuggets-2026-10-28",
+      "source_id": "46387f9f-40c5-5a38-8386-2d239ffa9a78",
+      "sender_address": "editor1@kdnuggets.com",
+      "sent_at": "2026-10-28T18:31:12+00:00",
+      "subject": "5 Best GitHub Repositories for AI Agent Skills • 7 Advanced Python Design Patterns for Data Scientists",
+      "raw_path": "evaluation/private/kdnuggets-2026-10-28.eml",
+      "raw_sha256": "12da6f79ba789c3df41d73be5bbe8319b54f4e4e063a4685695b1fa660337d9b",
+      "normalized_path": "evaluation/private/kdnuggets-2026-10-28.json",
+      "normalized_sha256": "a289a50ecd83f01ed5e8dbd7b1bcb81f55ab8bb7a86503ef200cbfad356ae209",
+      "link_count": 27,
+      "annotation_scope": "exhaustive_editorial_links",
+      "article_groups": [
+        {
+          "anchor_ids": [
+            "L2"
+          ],
+          "title_prefix": "5 Best GitHub Repositories for AI Agent Skills",
+          "expected_author": "Abid Ali Awan"
+        },
+        {
+          "anchor_ids": [
+            "L3",
+            "L16"
+          ],
+          "title_prefix": "7 Advanced Python Design Patterns for Data Scientists",
+          "expected_author": "Nahla Davies"
+        },
+        {
+          "anchor_ids": [
+            "L4"
+          ],
+          "title_prefix": "Google Open-Sources Harness",
+          "expected_author": "Shittu Olumide"
+        },
+        {
+          "anchor_ids": [
+            "L5"
+          ],
+          "title_prefix": "Google Gemini Omni",
+          "expected_author": "Shittu Olumide"
+        },
+        {
+          "anchor_ids": [
+            "L6"
+          ],
+          "title_prefix": "Named Entity Recognition Using Scikit-LLM",
+          "expected_author": "Iván Palomares Carrascosa"
+        },
+        {
+          "anchor_ids": [
+            "L7"
+          ],
+          "title_prefix": "5 Free AI Coding Agents You Should Try in 2026",
+          "expected_author": "Abid Ali Awan"
+        },
+        {
+          "anchor_ids": [
+            "L8"
+          ],
+          "title_prefix": "How to Process Large JSON Files in Python With ijson",
+          "expected_author": "Kanwal Mehreen",
+          "suggested_category": "how_to"
+        },
+        {
+          "anchor_ids": [
+            "L9"
+          ],
+          "title_prefix": "Building Your First AI Agent in Python",
+          "expected_author": "Abid Ali Awan"
+        },
+        {
+          "anchor_ids": [
+            "L10"
+          ],
+          "title_prefix": "The Roadmap to Becoming a Computer Vision Engineer",
+          "expected_author": "Vinod Chugani"
+        },
+        {
+          "anchor_ids": [
+            "L11"
+          ],
+          "title_prefix": "What Companies Actually Mean When They Say",
+          "expected_author": "Vinod Chugani"
+        },
+        {
+          "anchor_ids": [
+            "L12"
+          ],
+          "title_prefix": "Build Your First MCP Server in Python",
+          "expected_author": "Kanwal Mehreen"
+        },
+        {
+          "anchor_ids": [
+            "L13"
+          ],
+          "title_prefix": "The Roadmap to Becoming an AI Product Manager",
+          "expected_author": "Vinod Chugani"
+        },
+        {
+          "anchor_ids": [
+            "L17"
+          ],
+          "title_prefix": "3 Scipy Functions for Validating Your Data’s Distribution"
+        },
+        {
+          "anchor_ids": [
+            "L18"
+          ],
+          "title_prefix": "Speculative Decoding Explained"
+        },
+        {
+          "anchor_ids": [
+            "L19"
+          ],
+          "title_prefix": "How to Build a Multi-Modal RAG Pipeline"
+        }
+      ],
+      "event_groups": [],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L14",
+        "L20",
+        "L21",
+        "L22",
+        "L23",
+        "L24",
+        "L25",
+        "L26",
+        "L27"
+      ],
+      "review_checks": [
+        "Fifteen editorial article groups; include archive and partner-publication links.",
+        "The repeated illustration link for the Python patterns article is one article, not a sixteenth."
+      ]
+    },
+    {
+      "id": "c11d162f-a28a-5c0f-8bec-935ae4c7c71e",
+      "key": "kdnuggets-webinar-2026-10-28",
+      "source_id": "46387f9f-40c5-5a38-8386-2d239ffa9a78",
+      "sender_address": "editor1@kdnuggets.com",
+      "sent_at": "2026-10-28T15:46:52+00:00",
+      "subject": "[Oct 29 Webinar] The Agentic Operating Model with LangChain",
+      "raw_path": "evaluation/private/kdnuggets-webinar-2026-10-28.eml",
+      "raw_sha256": "96a0af94488feeea7f277cdaa7612b6c299ced8c8950480c423df79d763c1997",
+      "normalized_path": "evaluation/private/kdnuggets-webinar-2026-10-28.json",
+      "normalized_sha256": "50595292da2ec2d524cea30fa0cd056344f9c5bb0badd885564935f3673f1d93",
+      "link_count": 12,
+      "annotation_scope": "targeted",
+      "article_groups": [],
+      "event_groups": [
+        {
+          "anchor_ids": [
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "title_prefix": "The Agentic Operating Model",
+          "attendance_mode": "live",
+          "source_date_text": "Oct 29; 11:00–12:00 CET; 10:00–11:00 GMT",
+          "expected_starts_at": "2026-10-29T10:00:00Z",
+          "expected_ends_at": "2026-10-29T11:00:00Z",
+          "expected_local_start": "2026-10-29T06:00:00-04:00",
+          "expected_local_end": "2026-10-29T07:00:00-04:00",
+          "recording_availability": "promised_to_registrants",
+          "schedule_status": "email_only"
+        }
+      ],
+      "must_not_promote_as_editorial": [
+        "L1",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12"
+      ],
+      "review_checks": [
+        "A standalone commercial invitation is an event, not a fabricated list of articles.",
+        "Recording is promised to registrants; do not assume a public replay URL or that the user has registered."
+      ]
+    }
+  ],
+  "cross_fixture_checks": [
+    {
+      "kind": "same_event_coverage",
+      "label": "Google Genie 4 announcement",
+      "members": [
+        {
+          "fixture_key": "alphasignal-2026-10-28",
+          "anchor_id": "L19"
+        },
+        {
+          "fixture_key": "the-code-2026-10-28",
+          "anchor_id": "L4"
+        },
+        {
+          "fixture_key": "tldr-ai-2026-10-28",
+          "anchor_id": "L9"
+        },
+        {
+          "fixture_key": "superhuman-2026-10-28",
+          "anchor_id": "L4"
+        }
+      ],
+      "expectation": "One briefing topic, retaining distinct article/source contributions. This does not assert all links point to the same article."
+    },
+    {
+      "kind": "repeated_event",
+      "label": "Google Cloud AI Hypercomputer webinar",
+      "members": [
+        {
+          "fixture_key": "alphasignal-2026-10-28",
+          "anchor_id": "L17"
+        },
+        {
+          "fixture_key": "alphasignal-2026-10-27",
+          "anchor_id": "L18"
+        }
+      ],
+      "expectation": "One event identity with both discovery messages, subject to organizer confirmation."
+    }
+  ]
+}

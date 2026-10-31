@@ -1,0 +1,32 @@
+# Credentials and machine-specific configuration
+/config.json
+/config/local.json
+.env
+.env.*
+!.env.example
+
+# Personal source data, generated output, sessions, and local state
+/evaluation/private/
+/evaluation/runs/
+/incoming_emails/
+/db/
+/digests/
+/data/
+/exports/
+/audio/
+/browser-profiles/
+*.sqlite
+*.sqlite-*
+*.log
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editable Python packaging
+*.egg-info/
+build/
+dist/

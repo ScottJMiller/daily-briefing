@@ -1,0 +1,181 @@
+@font-face {
+  font-family: 'Yeseva One';
+  src: url('/assets/fonts/YesevaOne-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  src: url('/assets/fonts/JosefinSans.ttf') format('truetype');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('/assets/fonts/Fraunces.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Epilogue;
+  src: url('/assets/fonts/Epilogue.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Appearance controls are also part of the original terminal design. */
+.display-tools { display: flex; align-items: center; gap: 18px; }
+.theme-toggle { font: inherit; letter-spacing: .3px; padding: 3px 9px; white-space: nowrap; }
+.system-line { align-items: center; gap: 10px; }
+.settings-form #voice-name { width: 100%; }
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --ink: #2b2a27;
+  --bright: #2b2a27;
+  --muted: #575349;
+  --low: #857e63;
+  --line: #9c9475;
+  --dark: #c9c3a2;
+  --panel: #d5cfaf;
+  --highlight: #b4ab87;
+  --warning: #575349;
+  --heading-font: 'Yeseva One', Georgia, serif;
+  --body-font: 'Josefin Sans', sans-serif;
+  color: var(--ink);
+  background: var(--dark);
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: 16px;
+}
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] {
+  --heading-font: Fraunces, Georgia, serif;
+  --body-font: Epilogue, sans-serif;
+}
+html[data-theme='light'] body {
+  background: var(--dark) url('/assets/textures/linen-darker.png') repeat;
+  background-size: 1000px auto;
+}
+html[data-theme='light'] :is(.bezel, .screen) {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+html[data-theme='light'] .bezel::before,
+html[data-theme='light'] .screen::after,
+html[data-theme='light'] .screw { display: none; }
+html[data-theme='light'] :is(.hardware-top, .hardware-bottom) { visibility: hidden; }
+html[data-theme='light'] :is(h1, h2, h3, h4, .eyebrow, .section-line, .module-label,
+  .primary-nav button, .content-tabs button, .dialog-top, .transcript-heading,
+  .transcript-footer, .sample-passage summary, .article-card h3 button) {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+html[data-theme='light'] .ascii-masthead { display: none; }
+html[data-theme='light'] .identity { padding: 24px 0 30px; }
+html[data-theme='light'] .identity h1 {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(42px, 5.5vw, 76px);
+  line-height: 1.1;
+  letter-spacing: -.8px;
+}
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] .identity h1 {
+  font-weight: 700;
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+}
+html[data-theme='light'] :is(button, input, select, textarea) { font-weight: 300; }
+html[data-theme='light'] :is(input, select, textarea, .playback-deck, dialog,
+  .log-view, .reading-text pre, .skip-link) { background: var(--panel); }
+html[data-theme='light'] #player-panel { border-color: var(--line); background: #d5cfaf5c; }
+html[data-theme='light'] .primary-nav button.selected,
+html[data-theme='light'] button:hover,
+html[data-theme='light'] .badge,
+html[data-theme='light'] #toast { background: var(--highlight); }
+html[data-theme='light'] :is(.play-key, .filled, .play-key:hover) { background: var(--ink); color: var(--panel); font-weight: 400; }
+html[data-theme='light'] :is(a:hover, button:hover) { color: var(--ink); }
+html[data-theme='light'] :is(.play-key:hover, .filled:hover) { color: var(--panel); background: #48443c; }
+html[data-theme='light'] :is(.screen, .transcript p.active) { text-shadow: none; }
+html[data-theme='light'] .transcript p { color: var(--muted); }
+html[data-theme='light'] .transcript p.active { color: var(--ink); }
+html[data-theme='light'] :is(.transcript, #view-content, aside) { scrollbar-color: var(--low) transparent; }
+html[data-theme='light'] .transcript { font-size: 16px; }
+html[data-theme='light'] .large-text .transcript { font-size: 18px; }
+html[data-theme='light'] .reading-text { font-size: 18px; line-height: 1.85; }
+html[data-theme='light'] .large-text .reading-text { font-size: 20px; }
+html[data-theme='light'] .reading-text h1 { font-size: 27px; }
+html[data-theme='light'] .reading-text h2 { font-size: 22px; border-bottom-style: solid; }
+html[data-theme='light'] .reading-text h2::before { content: none; }
+html[data-theme='light'] .reading-text h3 { font-size: 19px; }
+html[data-theme='light'] :is(.side-note, .settings-form p, .settings-form label,
+  .activity-card p, .activity-card li, .activity-card summary, .event-card p,
+  .article-card p, .personal-note, #confirm-message) { font-size: 16px; }
+html[data-theme='light'] :is(.system-line, .deck-meta, .speed-label, .player-heading select,
+  .transcript-footer, .screen-footer, .card-meta, .article-card .card-meta,
+  .event-card .card-meta, .actions button, .actions a, .text-key, .pagination,
+  dt, .badge, .dialog-top, dialog label, .notice) { font-size: 13px; }
+html[data-theme='light'] :is(.module-label, .section-line) { font-size: 14px; }
+html[data-theme='light'] :is(dd, .content-tabs button, .transcript-heading, .transport) { font-size: 15px; }
+html[data-theme='light'] .transcript-heading button { font: 300 13px var(--body-font); }
+html[data-theme='light'] .primary-nav button { font-size: 15px; }
+html[data-theme='light'] .primary-nav button span { font-family: var(--body-font); font-size: 12px; }
+html[data-theme='light'] .ascii-rule { visibility: hidden; }
+html[data-theme='light'] aside .module-label::before { content: none; }
+html[data-theme='light'] :is(.transmission-selector select, .automation-status) { font-size: 13px; }
+html[data-theme='light'] :is(.article-card, .event-card, .activity-card, .preferences) { border-top-style: solid; }
+html[data-theme='light'] dialog { box-shadow: 0 16px 60px #2b2a2730; }
+html[data-theme='light'] dialog::backdrop { background: #2b2a2766; }
+html[data-theme='light'] #toast { box-shadow: 0 4px 20px #2b2a2720; }
+html[data-theme='light'] .audition-header h1 { font-family: var(--heading-font); }
+html[data-theme='light'] .voice-card h2 { font: 400 25px/1.3 var(--heading-font); }
+html[data-theme='light'] :is(.audition-header>p:not(.eyebrow), .sample-passage p) { font-size: 18px; }
+html[data-theme='light'] :is(.voice-card .locale, .voice-card .favorite, .voice-card .sample-meta,
+  .voice-card label, .voice-card textarea, .voice-card .sample-unavailable,
+  .audition-controls label, .audition-controls select, .audition-controls button,
+  .audition-controls>p, .audition-footer, .audition-header a) { font-size: 14px; }
+html[data-theme='light'] .voice-card.playing { background: var(--highlight); }
+html[data-theme='light'] .voice-card audio::-webkit-media-controls-panel { background: var(--panel); }
+html[data-theme='light'] .activity-stage p { font-size: 16px; }
+html[data-theme='light'] .activity-stage button { font-size: 13px; }
+/* Epilogue has a larger apparent size; keep edition documents compact in the
+   Today pane and its pop-out while preserving the larger-text preference. */
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] .edition-reading {
+  font-size: 14px;
+  line-height: 1.8;
+}
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] .large-text .edition-reading { font-size: 16px; }
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] .edition-reading h1 { font-size: 22px; }
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] .edition-reading h2 { font-size: 18px; }
+html[data-theme='light'][data-light-fonts='fraunces-epilogue'] .edition-reading h3 { font-size: 16px; }
+@media (max-width: 760px) {
+  .display-tools { flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; }
+  html[data-theme='light'] .system-line { font-size: 11px; }
+  html[data-theme='light'] .identity { padding: 22px 0; }
+  html[data-theme='light'] :is(.deck-meta, .transcript-footer) { font-size: 10px; }
+  html[data-theme='light'] .section-line { font-size: 11px; }
+  html[data-theme='light'] .module-label { font-size: 12px; }
+  html[data-theme='light'] .primary-nav button { font-size: 13px; }
+  html[data-theme='light'] .speed-label select { font-size: 12px; }
+  html[data-theme='light'] .transcript-heading { font-size: 13px; }
+  html[data-theme='light'] .transcript-heading button { font-size: 11px; }
+  html[data-theme='light'] .content-tabs { flex-wrap: wrap; gap: 12px; }
+  html[data-theme='light'] .content-tabs button { font-size: 12px; }
+  html[data-theme='light'] .content-tabs .text-key { font-size: 11px; }
+  html[data-theme='light'] .reading-text { font-size: 17px; }
+  html[data-theme='light'] .reading-text h1 { font-size: 24px; }
+  html[data-theme='light'] .filters select { font-size: 16px; }
+  html[data-theme='light'] .switch-position { font-size: 13px!important; }
+}

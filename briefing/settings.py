@@ -1,8 +1,7 @@
 """Portable defaults; mailbox paths live in git-ignored machine configuration."""
-from pathlib import Path
 from zoneinfo import ZoneInfo
 from datetime import datetime
-from briefing_access.storage import ROOT,read_json,private_dir
+from briefing_access.storage import ROOT,read_json
 
 
 def project_path(value):
@@ -13,14 +12,14 @@ def project_path(value):
 
 def load(state=None):
     config=read_json(ROOT/'config/briefing.json')
-    if config['model']!='gpt-6-luna' or config['automatic_fallback']:
-        raise ValueError('The selected engine is Luna with no automatic fallback.')
+    if config.get('pipeline')!='source_pack':raise ValueError('Only the source_pack workflow is supported.')
     local=ROOT/'config/local.json'
-    config['mailbox']=read_json(local).get('mailbox') if local.exists() else None
+    machine=read_json(local) if local.exists() else {}
+    config['mailbox']=machine.get('mailbox')
+    config['source_library']={**config.get('source_library',{}),**machine.get('source_library',{})}
     if state:config['state_directory']=str(project_path(state).relative_to(ROOT))
     config['state']=project_path(config['state_directory'])
     config['exports']=project_path(config['export_directory'])
-    config['ledger']=project_path(config['ledger_path'])
     return config
 
 

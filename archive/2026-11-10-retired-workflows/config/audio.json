@@ -1,0 +1,21 @@
+{
+  "provider": "google_cloud",
+  "model": "chirp3-hd",
+  "voice": "en-US-Chirp3-HD-Algenib",
+  "language_code": "en-US",
+  "automatic_fallback": false,
+  "chunk_words": 140,
+  "chunk_characters": 1200,
+  "maximum_chunks": 150,
+  "maximum_attempts": 2,
+  "maximum_silence_seconds": 3,
+  "usd_per_million_characters": "30.00",
+  "price_verified_on": "2026-11-02",
+  "narration_mode": "topic_cycle",
+  "topic_voices": [
+    "en-US-Chirp3-HD-Algenib",
+    "en-US-Chirp3-HD-Laomedeia",
+    "en-US-Chirp3-HD-Umbriel"
+  ],
+  "maximum_duration_seconds": 3600
+}

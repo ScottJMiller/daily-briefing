@@ -1,0 +1,2 @@
+# Optional authentication and REST access for Google Cloud Text-to-Speech.
+google-auth[requests]>=2.40,<3

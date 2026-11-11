@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "model": "gpt-6-luna",
+  "reasoning": "low",
+  "automatic_fallback": false,
+  "state_directory": "data/briefing",
+  "export_directory": "exports",
+  "ledger_path": "data/usage.sqlite",
+  "monthly_budget_usd": "12.00",
+  "input_usd_per_million": "0.10",
+  "output_usd_per_million": "0.50",
+  "price_verified_on": "2026-10-31",
+  "price_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+  "maximum_attempts": 2,
+  "maximum_input_bytes": 524288,
+  "timezone": "America/New_York",
+  "processing_start": "10:30",
+  "late_arrival_extension_minutes": 30,
+  "scheduled_job_enabled": true,
+  "briefing_word_target": [
+    1800,
+    2500
+  ],
+  "briefing_overage_percent": 10,
+  "generate_audio": false,
+  "narration_greeting": "Good afternoon, Scott.",
+  "automatic_retry_cycles": 3,
+  "automatic_retry_hours": 24,
+  "scheduled_maximum_messages": 30,
+  "event_scan_messages": 10,
+  "pipeline": "source_pack",
+  "discovery_start_date": "2026-11-10",
+  "source_library": {
+    "start_date": "2026-11-10",
+    "background_documents": 3,
+    "maximum_pack_words": 200000,
+    "maximum_pack_characters": 1800000,
+    "visual_companions": true
+  }
+}

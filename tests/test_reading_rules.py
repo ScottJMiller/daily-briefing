@@ -5,9 +5,9 @@ import unittest
 from unittest.mock import patch
 
 from briefing_access.fetch import Reader
-from briefing_access.reading_rules import annotate_access,apply_item_rules,paywall_reason
+from briefing_access.reading_rules import annotate_access,paywall_reason
 from briefing_access.storage import write_json
-from test_phase2_access import FakeResponse,FakeSession
+from test_source_access import FakeResponse,FakeSession
 
 
 class ReadingRulesTests(unittest.TestCase):
@@ -50,14 +50,5 @@ class ReadingRulesTests(unittest.TestCase):
             self.assertEqual(result['status'],'login_required')
             self.assertEqual(result['reading_policy']['retry_policy'],'do_not_retry')
 
-    def test_paywall_restores_email_item_but_keeps_advertisement_omitted(self):
-        messages={'example':{'links':[{'anchor_id':'L1','url':'https://www.wsj.com/story'},{'anchor_id':'L2','url':'https://example.org/ad'}], 'inventory_items':[{'kind':'article','anchor_ids':['L1'],'details':{'editorial_action':'omit'}},{'kind':'article','anchor_ids':['L2'],'details':{'editorial_action':'omit'}}]}}
-        blocked=Reader._base('https://www.wsj.com/story','https://www.wsj.com/story','original')
-        ad=Reader._base('https://example.org/ad','https://example.org/ad','original')
-        apply_item_rules(messages,{blocked['original_url']:annotate_access(blocked),ad['original_url']:ad})
-        items=messages['example']['inventory_items']
-        self.assertEqual(items[0]['details']['editorial_action'],'include')
-        self.assertEqual(items[0]['details']['summary_scope'],'newsletter_only')
-        self.assertEqual(items[1]['details']['editorial_action'],'omit')
 
 if __name__=='__main__':unittest.main()

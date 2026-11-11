@@ -6,6 +6,7 @@ import time
 from urllib.parse import urlsplit
 import uuid
 import re
+import socket
 from xml.etree.ElementTree import ParseError
 
 import requests
@@ -18,6 +19,8 @@ from .reading_rules import annotate_access, paywall_reason
 from .medium import author_feed, feed_capture, is_feed, select_article, title_from_url
 from .storage import PRIVATE, ROOT, private_dir, read_json, relative, sha256, utcnow, write_json, write_private
 from .urls import UnsafeURL, clean_url, direct_destination, medium_url, redirect_target, tracking_url, validate_url
+from .outcomes import annotate as annotate_outcome
+from .rendered import render_target,render_public,RenderFailure
 
 
 def html_redirect(raw, current):
@@ -53,7 +56,7 @@ class Reader:
 
     def _save(self, path, result, raw=None, text=None):
         # Content-addressed snapshots preserve the evidence of earlier attempts.
-        result=annotate_access(result)
+        result=annotate_outcome(annotate_access(result))
         if raw is not None:
             content_hash = sha256(raw)
             html_path = self.directory / "snapshots" / (content_hash + (".xml.txt" if "medium_rss_feed" in result["flags"] else ".html.txt"))
@@ -78,7 +81,53 @@ class Reader:
             or (result["http_status"] or 0) >= 500
             or "site_security_block" in result["flags"]
             or "http_transport_failure" in result["flags"]
-        ) and "read_boundary_failure" not in result["flags"]
+            or "empty_extraction" in result["flags"]
+        ) and not set(result['flags']) & {'read_boundary_failure','human_verification','shared_document'}
+
+    def _archive(self,result):
+        raw=__import__('json').dumps(result,ensure_ascii=False,indent=2).encode()+b'\n'
+        digest=sha256(raw);path=self.directory/'attempts'/(digest+'.json')
+        write_private(path,raw)
+        return {'record_path':relative(path),'record_sha256':digest}
+
+    def recover_cached(self,result):
+        """Upgrade old capture diagnostics and try newly supported fallbacks once."""
+        if result.get('method')!='http' or is_feed(result.get('direct_url','')):
+            return annotate_outcome(annotate_access(result))
+        result=self.reextract(result)
+        return self._recover(result,self.cache_path(result['original_url']))
+
+    def _recover(self,result,path):
+        reason=paywall_reason(result['direct_url'],result)
+        if reason:return self._save(path,annotate_access(result,reason))
+        observed_target=render_target(result)
+        if self._fallback_eligible(result) and result.get('transport','requests')=='requests':
+            prior=self._archive(result)
+            result=self._http_attempt(result['original_url'],result['direct_url'],result['resolution_method'],result.get('destination_evidence'),path,'curl_cffi_chrome')
+            result['fallback_from']=prior
+        target=render_target(result)
+        if not target and observed_target and result['status']=='fetch_failed' and not set(result['flags']) & {'unsafe_url','capture_limit','shared_document'}:
+            target=observed_target
+        if target:
+            prior=self._archive(result)
+            result={**result,'rendered_attempted':True,'rendered_from':prior}
+            try:
+                page=render_public(target,timeout=min(30,self.timeout*2+5),max_bytes=self.max_bytes)
+                extracted=extract_content(page['raw'],page['url'],status_code=page['status']);text=extracted.pop('text')
+                result.update(extracted,resolved_url=page['url'],http_status=page['status'],retrieved_at=utcnow(),
+                              transport='chromium_public',preview=text[:1600],html_path=None,html_sha256=None,text_path=None,text_sha256=None,extraction_version='retrieval-formats-3')
+                result['flags']=list(dict.fromkeys(result['flags']+['public_browser_rendered']))
+                if page.get('metrics'):
+                    result['rendered_metrics']=page['metrics']
+                    if page['metrics'].get('limit'):result['flags'].append('optional_browser_resources_limited')
+                result['redirects']+=page['redirects']
+                return self._save(path,result,raw=page['raw'],text=text)
+            except Exception as exc:
+                cause=exc.cause if isinstance(exc,RenderFailure) else 'browser_unavailable'
+                if getattr(exc,'metrics',None):result['rendered_metrics']=exc.metrics
+                result['flags']=list(dict.fromkeys(result['flags']+[cause]))
+                result['reason']+=' Public browser fallback did not produce a readable source ('+cause+').'
+        return self._save(path,result)
 
     def cached_result(self, original):
         """Prefer current Medium RSS policy over old HTTP/browser captures."""
@@ -118,12 +167,12 @@ class Reader:
 
     def reextract(self, result):
         """Re-read saved HTML using current extraction rules, without network access."""
-        if result["method"] != "http" or not result["html_path"] or result.get("extraction_version") == "reviewed-formats-2":
+        if result["method"] != "http" or is_feed(result['direct_url']) or not result["html_path"] or result.get("extraction_version") == "retrieval-formats-3":
             return result
         raw = (ROOT/result["html_path"]).read_bytes()
         extracted = extract_content(raw,result["resolved_url"] or result["direct_url"],status_code=result["http_status"] or 200)
         text = extracted.pop("text")
-        result = {**result,**extracted,"preview":text[:1600],"extraction_version":"reviewed-formats-2","text_path":None,"text_sha256":None}
+        result = {**result,**extracted,"preview":text[:1600],"extraction_version":"retrieval-formats-3","text_path":None,"text_sha256":None}
         result.pop('human_review',None)
         return self._save(self.cache_path(result["original_url"]),result,text=text)
 
@@ -145,20 +194,11 @@ class Reader:
                 return self._feed_results[direct]
             if path.exists() and not self.force:
                 result = read_json(path)
-                needs_fallback = self._fallback_eligible(result) and result.get("transport") != "curl_cffi_chrome"
-                if not needs_fallback and (not alternative or result["direct_url"] == direct):
+                if not alternative or result["direct_url"] == direct:
                     result.setdefault("destination_evidence", None)
-                    return result
+                    return self.recover_cached(result)
             result = self._http_attempt(original, direct, how, alternative, path, "requests")
-            if self._fallback_eligible(result):
-                # Preserve the complete primary attempt, including its snapshot hashes.
-                raw = path.read_bytes()
-                digest = sha256(raw)
-                prior = self.directory / "attempts" / (digest + ".json")
-                write_private(prior, raw)
-                result = self._http_attempt(original, direct, how, alternative, path, "curl_cffi_chrome")
-                result["fallback_from"] = {"record_path": relative(prior), "record_sha256": digest}
-                self._save(path, result)
+            result=self._recover(result,path)
             if is_feed(direct):
                 self._feed_results[direct] = result
             return annotate_access(result)
@@ -262,7 +302,7 @@ class Reader:
                             allowed_types = ("html", "text/plain", "application/xhtml", "xml", "application/rss") if is_feed(direct) else ("html", "text/plain", "application/xhtml")
                             if content_type and not any(t in content_type for t in allowed_types):
                                 result.update(status="fetch_failed", reason="Unsupported content type for the current HTML/text reader: " + content_type)
-                                result["flags"].append("read_boundary_failure")
+                                result["flags"]+=['read_boundary_failure','unsupported_format']
                                 return self._save(path, result)
                             if response.status_code == 200 and not is_feed(direct):
                                 target = html_redirect(raw, current)
@@ -291,6 +331,7 @@ class Reader:
                                 if result["status"] in {"full_text", "excerpt_only"}:
                                     result["status"] = "fetch_failed"
                             result["preview"] = text[:1600]
+                            result['extraction_version']='retrieval-formats-3'
                             return self._save(path, result, raw=raw, text=text)
                         finally:
                             response.close()
@@ -299,11 +340,14 @@ class Reader:
                 session.close()
         except Exception as exc:
             # Do not print full exception URLs (they may contain private tracking IDs).
-            network_failure = isinstance(exc, (requests.RequestException, curl_requests.RequestsError))
+            network_failure = isinstance(exc, (requests.RequestException, curl_requests.RequestsError,socket.gaierror,ConnectionError,TimeoutError))
             if network_failure:
                 result["flags"].append("http_transport_failure")
             elif isinstance(exc, (UnsafeURL, ValueError, TimeoutError)):
                 result["flags"].append("read_boundary_failure")
+                if isinstance(exc,UnsafeURL):result['flags'].append('unsafe_url')
+                elif 'redirect loop' in str(exc).lower() or 'redirect limit' in str(exc).lower():result['flags'].append('redirect_loop')
+                elif 'size/time' in str(exc).lower():result['flags'].append('capture_limit')
             result.update(status="fetch_failed" if result["attempted_at"] else "pending", reason=type(exc).__name__ + ": " + (str(exc) if isinstance(exc, (UnsafeURL, ValueError, TimeoutError)) and not network_failure else "Network or page extraction failed; this item remains incomplete and does not stop other source checks."))
             return self._save(path, result)
 

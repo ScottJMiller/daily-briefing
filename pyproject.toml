@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "daily-briefing"
-version = "0.4.0"
-description = "Luna-led newsletter reading library and Afternoon Briefing"
+version = "0.7.0"
+description = "Original-text newsletter source packs and a shared searchable source library"
 requires-python = ">=3.10"
 dynamic = ["dependencies"]
 
@@ -13,7 +13,8 @@ dynamic = ["dependencies"]
 briefing = "briefing.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["briefing*", "briefing_access*", "briefing_eval*"]
+include = ["briefing", "briefing_access"]
+exclude = ["archive*", "tests*"]
 
 [tool.setuptools.dynamic]
-dependencies = {file = ["requirements-phase4.txt"]}
+dependencies = {file = ["requirements.txt"]}

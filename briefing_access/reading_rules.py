@@ -35,17 +35,3 @@ def annotate_access(result,reason=None):
     reason=reason or paywall_reason(result['original_url'],result)
     if not reason:return result
     return {**result,'reading_policy':{'summary_scope':'newsletter_only','retry_policy':'do_not_retry','reason':reason}}
-
-
-def apply_item_rules(normalized,access):
-    """Keep paywall stories eligible; an inaccessible page is not editorial rejection."""
-    for message in normalized.values():
-        links={l['anchor_id']:l for l in message['links']}
-        for item in message['inventory_items']:
-            if item['kind']=='embedded':continue
-            details=item['details']
-            urls=[links[a]['url'] for a in item['anchor_ids']]
-            preferred=details.get('preferred_url') or (links[details['preferred_anchor']]['url'] if details.get('preferred_anchor') else None)
-            sources=[access[url] for url in ([preferred] if preferred else urls) if url in access]
-            if sources and all(s.get('reading_policy',{}).get('summary_scope')=='newsletter_only' for s in sources):
-                details.update(editorial_action='include',summary_scope='newsletter_only',retry_policy='do_not_retry')

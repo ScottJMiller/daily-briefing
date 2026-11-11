@@ -11,7 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from briefing_access.fetch import Reader
 from briefing_access.medium import author_feed, parse_feed, select_article
 from briefing_access.storage import ROOT, read_json, sha256
-from test_phase2_access import FakeResponse, FakeSession
+from test_source_access import FakeResponse, FakeSession
 
 URL = 'https://medium.com/@writer/a-precise-title-123456abcdef?source=newsletter'
 TITLE = 'A Precise Title'

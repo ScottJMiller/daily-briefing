@@ -14,6 +14,7 @@ SECURITY_MARKERS = (
     "sorry, you have been blocked", "verify you are human", "just a moment...",
     "enable javascript and cookies to continue", "checking your browser",
 )
+HUMAN_MARKERS=("prove your humanity", "complete the challenge", "blocked by network security")
 PAYWALL_MARKERS = (
     "create an account to read the full story", "become a member to read the rest",
     "join medium to read", "subscribe to continue reading", "subscribe to read the full",
@@ -79,6 +80,8 @@ def extract_content(html, url, *, status_code=200, visible_article_text=None):
     visible = soup.get_text(" ", strip=True)
     lower = visible.lower()
     security = next((m for m in SECURITY_MARKERS if m in lower[:18000]), None)
+    if not security and len(visible.split())<120:
+        security=next((m for m in HUMAN_MARKERS if m in lower and (m!='complete the challenge' or re.search(r'\b(?:human|humanity|bots|captcha)\b',lower))),None)
     gate = next((m for m in PAYWALL_MARKERS if m in lower), None)
     article_tag = soup.find("article")
     og_type = soup.find("meta", property="og:type")
@@ -124,4 +127,14 @@ def extract_content(html, url, *, status_code=200, visible_article_text=None):
         state, reason = "excerpt_only", "Text obtained, but complete article structure/coverage could not be established."
     else:
         state, reason = "fetch_failed", "No substantive article text could be extracted."
+    if security and any(m in lower for m in ('prove your humanity','complete the challenge','verify you are human')):
+        flags.append('human_verification')
+    if state=='fetch_failed' and not security and status_code==200:
+        flags.append('empty_extraction')
+        scripts=bool(BeautifulSoup(html,'html.parser').find('script'))
+        if len(visible.split())<30 and (scripts or 'requires javascript' in lower or 'enable javascript' in lower):
+            flags.append('javascript_shell')
+    from urllib.parse import urlsplit
+    if (urlsplit(url).hostname or '').lower()=='drive.proton.me' and state=='fetch_failed':
+        flags.append('shared_document')
     return {"title": title or None, "authors": list(dict.fromkeys(authors)), "published_at_text": published, "canonical_url": canonical, "word_count": words, "status": state, "reason": reason, "flags": flags, "text": text, "visible_page_excerpt": visible[:1000], **{key:formatted[key] for key in ("content_kind","content_scope","related_links","event_details")}}

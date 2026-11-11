@@ -15,6 +15,7 @@
 /exports/
 /audio/
 /browser-profiles/
+/deployment/systemd/
 *.sqlite
 *.sqlite-*
 *.log
@@ -30,3 +31,6 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Local-only archived trial outputs; may contain private source data.
+/archive/private/

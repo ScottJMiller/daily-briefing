@@ -1,0 +1,9 @@
+beautifulsoup4>=4.12,<5
+requests>=2.32,<3
+curl_cffi>=0.17,<0.18
+defusedxml>=0.7,<1
+trafilatura>=2.0,<3
+jsonschema>=4.20,<5
+websocket-client>=1.8,<2
+google-auth[requests]>=2.40,<3
+playwright>=1.50,<2

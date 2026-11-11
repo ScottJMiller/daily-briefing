@@ -1,0 +1,2 @@
+# Optional voice audition script; ffmpeg is also required on the system.
+websocket-client>=1.8,<2

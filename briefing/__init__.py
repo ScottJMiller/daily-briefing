@@ -1,1 +1,1 @@
-"""Daily Briefing: local state and tools, Luna editorial judgment."""
+"""Original-source capture, searchable library and daily Notebook source packs."""

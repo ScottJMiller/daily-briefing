@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#011101">
+  <title>Daily Briefing · Local Terminal</title>
+  <link rel="icon" href="/assets/icon.svg">
+  <script src="/assets/appearance.js"></script>
+  <link rel="stylesheet" href="/assets/terminal.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/light.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <a href="#workspace" class="skip-link">Skip to briefing</a>
+  <div class="console">
+    <div class="hardware-top"><span>PERSONAL INFORMATION SYSTEMS</span><span>DB–01 / LOCAL TERMINAL</span></div>
+    <div class="bezel">
+      <i class="screw screw-tl" aria-hidden="true"></i><i class="screw screw-tr" aria-hidden="true"></i>
+      <i class="screw screw-bl" aria-hidden="true"></i><i class="screw screw-br" aria-hidden="true"></i>
+      <div class="screen">
+        <header class="masthead">
+          <div class="system-line"><span><b class="status-lamp" aria-hidden="true">●</b> LOCAL CONNECTION</span><div class="display-tools"><span id="clock">—</span><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to light mode" aria-pressed="false">Light mode</button></div></div>
+          <div class="identity"><h1 class="visually-hidden">Daily Briefing</h1><pre class="ascii-masthead" aria-hidden="true">#######   ######     ##     ##      ##   ##      ######   ######      ##     ######   ######     ##     ######   ######  
+##   ##   ##  ##     ##     ##      ##   ##      ##  ##   ##  ##      ##     ##       ##         ##     ##  ##   ##  ##  
+##   ##   ##  ##     ##     ##      ##   ##      ##  ##   ##  ##      ##     ##       ##         ##     ##  ##   ##      
+###  ##  #######    ###    ###      #######      #######  #######    ###    #####    #####      ###    ###  ##  ### ###  
+###  ##  ###  ##    ###    ###        ###        ###  ##  ###  ##    ###    ###      ###        ###    ###  ##  ###  ##  
+###  ##  ###  ##    ###    ###        ###        ###  ##  ###  ##    ###    ###      ###        ###    ###  ##  ###  ##  
+#######  ###  ##    ###    #######    ###        #######  ###  ##    ###    #######  ###        ###    ###  ##  #######  </pre></div>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <button data-view="today" class="selected" aria-current="page"><span>01</span> SELECTED</button>
+            <button data-view="library"><span>02</span> LIBRARY</button>
+            <button data-view="saved"><span>03</span> SAVED</button>
+            <button data-view="events"><span>04</span> EVENTS</button>
+            <button data-view="activity"><span>05</span> ACTIVITY</button>
+            <button data-view="settings"><span>06</span> SETTINGS</button>
+          </nav>
+        </header>
+        <div class="work-grid">
+          <main id="workspace" tabindex="-1">
+            <div class="section-line"><div class="transmission-selector"><label id="view-label" for="edition-select">TRANSMISSION LOADED:</label><select id="edition-select" aria-label="Choose briefing edition"></select></div><span id="edition-status">CONNECTING…</span></div>
+            <section id="player-panel" aria-label="Briefing audio player">
+              <div class="player-heading"><div><p class="eyebrow" id="edition-label">AFTERNOON EDITION</p><h2 id="edition-title">Receiving briefing…</h2></div></div>
+              <div class="playback-deck">
+                <div class="transport"><button id="play" class="play-key" aria-label="Play briefing" disabled>▶</button><button id="back" aria-label="Back fifteen seconds">−15</button><button id="forward" aria-label="Forward fifteen seconds">+15</button><span id="elapsed">00:00</span><span class="dim">/</span><span id="duration">—:—</span><span class="spacer"></span><label class="speed-label">SPEED <select id="speed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></label></div>
+                <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek through briefing">
+                <div class="deck-meta"><span id="voice-label">CHIRP 3: HD / ALGENIB</span><span id="playback-status">STANDBY</span><label>VOL <input id="volume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Volume"></label></div>
+              </div>
+              <div class="transcript-box">
+                <div class="transcript-heading"><span>┌─ NARRATION</span><button id="follow" aria-pressed="true">● FOLLOWING AUDIO</button></div>
+                <div id="transcript" class="transcript" tabindex="0" role="region" aria-label="Five-line scrolling narration. Scroll to pause following; use Resume follow to return."><div id="transcript-content">The retained narration will appear here.</div></div>
+                <div class="transcript-footer"><span id="sync-label">APPROXIMATE SYNC</span><span>5 LINES / VERTICAL SCROLL</span></div>
+              </div>
+              <audio id="audio" preload="metadata"></audio>
+              <div id="audio-notice" class="notice" hidden></div>
+            </section>
+            <div id="view-content" aria-live="polite"></div>
+          </main>
+          <aside aria-label="Terminal overview">
+            <section class="side-module"><div class="module-label">STATISTICS</div><dl id="library-counts"></dl><button class="text-key" data-view="saved">[ OPEN SAVED QUEUE → ]</button></section>
+            <section class="side-module"><div class="module-label">AUTOMATION</div><p id="automation-status" class="automation-status" role="status">● CHECKING…</p><p class="schedule-time">10:30 <small>AM</small></p><p class="side-note">AMERICA / NEW YORK<br>EVENT WATCH · HOURLY</p><button class="text-key" data-view="activity">[ VIEW ACTIVITY → ]</button></section>
+            <section class="side-module"><div class="module-label">AI USAGE</div><div id="budget-total" class="budget-total">$—<small>/ $12.00</small></div><div class="budget-track"><span id="budget-fill"></span></div><p id="budget-note" class="side-note">Usage estimates include held reservations.</p></section>
+          </aside>
+        </div>
+        <footer class="screen-footer"><span>DB–01 <span class="dim">//</span> PERSONAL READING TERMINAL</span><span id="connection-state">● LOCAL ONLY · 127.0.0.1</span></footer>
+      </div>
+    </div>
+    <div class="hardware-bottom"><span><i class="power-indicator"></i> SYSTEM ONLINE</span><span>AFTERNOON BRIEFING <b>▦</b></span></div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="record-dialog"><div class="dialog-top"><span>READING FILE</span><button id="close-record" aria-label="Close reading file">[ ESC / CLOSE × ]</button></div><div id="record-content"></div></dialog>
+  <dialog id="briefing-dialog" aria-labelledby="briefing-dialog-label"><div class="dialog-top"><span id="briefing-dialog-label">BRIEFING</span><button id="close-briefing" aria-label="Close briefing">[ ESC / CLOSE × ]</button></div><div id="briefing-content"></div></dialog>
+  <dialog id="confirm-dialog"><form method="dialog"><p class="eyebrow">EXPLICIT REQUEST</p><h2 id="confirm-title">Start processing?</h2><p id="confirm-message"></p><div class="actions"><button value="cancel">[ CANCEL ]</button><button value="confirm" class="filled">[ PROCEED → ]</button></div></form></dialog>
+</body>
+</html>

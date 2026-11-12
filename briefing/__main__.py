@@ -34,12 +34,14 @@ def parser():
     actions.add_parser('status');actions.add_parser('verify')
     search=sub.add_parser('search');search.add_argument('query')
     sub.add_parser('status')
+    browser=sub.add_parser('browser',help='Export the private library and run snapshots for the local index.html.')
+    browser.add_argument('action',choices=['export'])
     edition=sub.add_parser('today',help='Locate the current or latest source pack.')
     edition.add_argument('--date');edition.add_argument('--latest',action='store_true')
-    schedule=sub.add_parser('schedule',help='Manage the daily 10:30 user timer.')
+    schedule=sub.add_parser('schedule',help='Manage the daily mail checks and source-pack timer.')
     schedule.add_argument('action',choices=['preview','install','status','remove'])
     worker=sub.add_parser('scheduled',help='Daily timer worker; no prompts.')
-    worker.add_argument('kind',choices=['daily']);worker.add_argument('--force',action='store_true')
+    worker.add_argument('kind',choices=['daily']);worker.add_argument('--force',action='store_true',help='Run now with pending mail, bypassing readiness and same-day guards.')
     return p
 
 
@@ -54,6 +56,10 @@ def main(argv=None):
     state=None
     try:
         config=load(args.state);state=State(config['state']);cmd=args.command
+        if cmd=='browser':
+            if args.state:p.error('The root index.html uses the default state directory; export it without --state.')
+            from .browser import export_library
+            print(json.dumps(export_library(state,config),indent=2));return 0
         if cmd in {'run','build'}:
             date=args.date or today(config);datetime.strptime(date,'%Y-%m-%d')
             with state.locked():
@@ -87,6 +93,7 @@ def main(argv=None):
                 else:
                     result=catalog_status(catalog)
                     if cmd=='status':result.update(pipeline='source_pack',model_calls=0,scheduler=state.get('scheduler'),
+                                                  automation_daily=state.get('automation:daily'),
                                                   daily_schedule=config['processing_start']+' '+config['timezone'])
                 print(json.dumps(result,ensure_ascii=False,indent=2));return 0
             finally:catalog.close()
@@ -102,16 +109,22 @@ def main(argv=None):
             from .automation import prepare_schedule,install_schedule,remove_schedule,schedule_status,scheduled_job
             if cmd=='scheduled':
                 result=scheduled_job(state,config,args.kind,args.force)
-                print(json.dumps(result,indent=2));return 0 if result['status'] in {'succeeded','already_attempted_today','disabled'} else 2
+                print(json.dumps(result,indent=2));return 0 if result['status'] in {'succeeded','already_attempted_today','disabled','not_due','already_checked','waiting_for_mail','skipped_no_mail'} else 2
             if args.action=='preview':result={'unit_directory':str(prepare_schedule(config))}
             elif args.action=='status':result=schedule_status()
+            elif args.action=='install':result=install_schedule(state,config)
             else:
-                with state.locked():result=install_schedule(state,config) if args.action=='install' else remove_schedule(state)
+                with state.locked():result=remove_schedule(state)
             print(json.dumps(result,indent=2));return 0
     except (ValueError,OSError,ValidationError) as exc:
         print('briefing: '+str(exc),file=sys.stderr);return 2
     finally:
-        if state is not None:state.db.close()
+        if state is not None:
+            if args.command in {'run','build','scheduled','schedule'} or (args.command=='sources' and args.source_command in {'index','note'}):
+                from .browser import refresh
+                library=args.command in {'run','build'} or (args.command=='sources' and args.source_command in {'index','note'}) or (args.command=='scheduled' and bool(locals().get('result',{}).get('source_pack')))
+                refresh(state,config,library=library)
+            state.db.close()
 
 
 if __name__=='__main__':raise SystemExit(main())

@@ -157,6 +157,8 @@ class SourcePipelineTests(SourceCase):
         self.assertEqual(report['retrieval_statuses'],{'missing_capture':1})
     def test_scheduled_worker_routes_to_source_pipeline_without_model_or_audio(self):
         from briefing.automation import scheduled_job,unit_files
+        self.config['mailbox']=self.mbox([email_bytes()])
+        self.state.set('initial_since','2026-10-30T00:00:00-04:00')
         with patch('briefing.source_pipeline.run',return_value=({'status':'succeeded','model_calls':0},None)) as worker,patch.dict('sys.modules',{'briefing.client':None,'briefing.audio':None}):
             report=scheduled_job(self.state,self.config,'daily',force=True)
         self.assertEqual(report['status'],'succeeded');worker.assert_called_once()

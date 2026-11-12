@@ -26,6 +26,10 @@ Cleanup verification: **84 current offline tests passed**. The version 0.7.0 whe
 
 ## Historical findings worth retaining
 
+On November 12 a new read-only **local-file** library browser was added, separate from the retired served/audio UI. It explores the shared email/BBG source library, preserves access/version/provenance visibility, shows run progress and source-pack outputs, and provides SQLite queries with CSV export and an offline schema diagram. Data remains in private generated snapshots; no server or cloud model is used.
+
+On November 12 the daily timer gained a readiness check: at 10:30 and 11:30 it requires same-day mail from at least two of TLDR, The Code and AlphaSignal. At 12:30 it processes any eligible pending newsletter mail, including backlog, or skips an empty queue. The checks use fixed New York times; a completed/started run suppresses later triggers that day. State/report output records present/missing newsletters and the next check. The installation handoff releases the collection lock before systemd can start a persistent catch-up. All 96 current offline tests pass.
+
 - Preserve original sources and explicit access scope; do not summarize unseen content.
 - Do not confuse repeated newsletter coverage with independent corroboration.
 - Exact deduplication is safe; topical similarity alone is insufficient.

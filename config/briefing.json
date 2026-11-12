@@ -14,5 +14,17 @@
     "maximum_pack_words": 200000,
     "maximum_pack_characters": 1800000,
     "visual_companions": true
+  },
+  "mail_readiness": {
+    "expected_newsletters": [
+      "TLDR",
+      "The Code",
+      "AlphaSignal"
+    ],
+    "minimum_expected": 2,
+    "retry_times": [
+      "11:30",
+      "12:30"
+    ]
   }
 }

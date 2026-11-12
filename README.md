@@ -2,7 +2,7 @@
 
 Capture subscribed newsletters and linked articles, maintain a shared searchable source library, and produce original-text source packs for manual NotebookLM upload. ByteByteGo contributes its existing local archive, diagrams and references.
 
-The daily user timer starts at **10:30 AM America/New_York**. The current workflow makes no model or TTS calls. Hosting and Logseq integration remain future work.
+The daily user timer checks at **10:30 AM America/New_York**, retries at **11:30** if expected same-day mail is missing, and starts at **12:30** with any pending newsletter mail. An empty queue is skipped. The current workflow makes no model or TTS calls. Hosting and Logseq integration remain future work.
 
 ```bash
 .venv/bin/briefing run
@@ -12,6 +12,7 @@ The daily user timer starts at **10:30 AM America/New_York**. The current workfl
 .venv/bin/briefing sources note SOURCE_ID "My question"
 .venv/bin/briefing sources verify
 .venv/bin/briefing schedule status
+.venv/bin/briefing browser export
 ```
 
 For a fresh installation, use Python 3.10+, create `.venv`, and install with `python -m pip install -e .`. Dependencies are defined in **requirements.txt**. Chrome is used for optional diagram PDFs and the existing bounded public-page fallback; unavailable rendering is recorded rather than replaced with invented content. Set local mailbox/BBG paths in git-ignored `config/local.json`, then choose the initial collection window with `briefing run --since YYYY-MM-DD` before installing the timer.
@@ -29,6 +30,7 @@ For a fresh installation, use Python 3.10+, create `.venv`, and install with `py
 - [Operating guide](docs/source-workflow.md): capture, deduplication, historical background, uploads and recovery.
 - [Implementation and remaining work](IMPLEMENTATION.md).
 - [Scheduling](deployment/README.md).
+- [Local library browser](docs/local-library.md): open [index.html](index.html) for source exploration, run status and SQL queries.
 - [Historical summary and cleanup inventory](HISTORY.md).
 - [Completed BBG integration contract](docs/BBG-AGENT-PROMPT.md).
 
@@ -45,7 +47,7 @@ For a fresh installation, use Python 3.10+, create `.venv`, and install with `py
 | `data/briefing/source-library/` | Private source catalog, immutable blobs, provenance and personal notes. |
 | `exports/source-packs/` | Versioned NotebookLM upload products. |
 
-Original evidence, prior editions/audio, spending records and forensic reports remain private at their existing paths because stored provenance links refer to them. They are not shipped or included in Git. The source library reads original historical captures, never historical model-generated summaries. The former browser, editor and TTS implementations are archived and no longer appear in the CLI.
+Original evidence, prior editions/audio, spending records and forensic reports remain private at their existing paths because stored provenance links refer to them. They are not shipped or included in Git. The source library reads original historical captures, never historical model-generated summaries. The former served browser, editor and TTS implementations are archived. The current browser is a read-only local-file library explorer.
 
 ## Tests
 

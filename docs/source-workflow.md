@@ -16,7 +16,17 @@ flowchart TD
 
 ## Daily operation
 
-The user timer starts at **10:30 America/New_York**, tracking daylight saving time. It reads the Thunderbird mailbox already synchronized on this computer. There is no custom IMAP login. New mail can be admitted between retrievals during the existing 30-minute extension; the job does not wait idly for that deadline. Thunderbird must synchronize before the job can see new mail. The former hourly event timer and `daily-briefing-web.service` are disabled.
+The user timer checks the Thunderbird mailbox at **10:30, 11:30 and 12:30 America/New_York**, tracking daylight saving time. At the first two checks, processing starts only when at least **two distinct expected newsletters** have eligible, unprocessed mail received on the run date. The configured early arrivals are **TLDR, The Code and AlphaSignal**. Receipt comes from the email's Received header, converted to New York time; sent date is the fallback when receipt is unavailable. Duplicate messages from one newsletter and older backlog do not satisfy the freshness check.
+
+| Check | Behavior |
+| --- | --- |
+| 10:30 | Collect newly synchronized local mail. Run if the expected-mail minimum is met; otherwise defer to 11:30. |
+| 11:30 | Collect again. Run if ready; otherwise defer to 12:30. |
+| 12:30 | Collect again. Run with any eligible unprocessed newsletter mail, even older backlog, regardless of expected-mail presence. Skip if there is no eligible mail. |
+
+The two retries use these fixed wall-clock times, anchored to the original 10:30 start. A deferred check exits immediately and records `waiting_for_mail`, the counts/present/missing newsletters and the next check. Once processing starts, later triggers do not start it again that day, including after a partial/failed processing attempt. Repeating a deferred trigger within the same time slot does not collect again. If the machine resumes after 12:30, the persistent timer applies the final fallback directly. Weekends and holidays with missing weekday newsletters use the same final fallback.
+
+The job reads mail synchronized by Thunderbird; there is no custom IMAP login. After processing begins, new mail can still be admitted between retrievals during the existing 30-minute extension. This is separate from the fixed readiness retries and does not hold an otherwise completed job open. The former hourly event timer and web service remain disabled.
 
 The two products are persistent source-library additions and an immutable directory under `exports/source-packs/YYYY-MM-DD/revision-N/`. No summarization, editor, cloud embedding or TTS requests run in this workflow. Old credentials, audio preferences and the spending ledger are preserved for historical use, but are not required by the new pipeline.
 
@@ -25,10 +35,13 @@ The two products are persistent source-library additions and an immutable direct
 .venv/bin/briefing run --retry         # retry recorded transient fetch failures
 .venv/bin/briefing today --latest      # locate the newest pack
 .venv/bin/briefing schedule status
+.venv/bin/briefing status              # includes latest mail-readiness state/check history
 .venv/bin/briefing build --date 2026-11-10  # rebuild saved selection, offline
 ```
 
 On a new installation, first collection requires `run --since YYYY-MM-DD`. The separately configured source-pack cutover prevents older imported sources flooding the current pack. An explicit saved selection can be rebuilt with `build --date ... --from-run RUN_ID`. Building never downloads sources. `--background-count 0` disables background; `--no-visuals` skips PDF rendering for that build.
+
+`config/briefing.json` stores `mail_readiness.expected_newsletters`, `minimum_expected` (currently 2) and `retry_times` (11:30, 12:30). A threshold of 3 requires all three early newsletters. Direct `briefing run` remains an explicit manual run without the scheduled readiness gate. `briefing scheduled daily --force` bypasses the expected-mail and same-day guards but still requires eligible pending mail. A mailbox access failure is recorded as a failed check and does not consume a processing attempt; a later scheduled check can try again.
 
 ## Capture and access
 

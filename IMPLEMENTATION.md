@@ -1,6 +1,6 @@
 # Current implementation
 
-The active product is an original-source library and daily NotebookLM source pack. Earlier model-generated briefing, browser and TTS implementations are retired; their history is summarized in [HISTORY.md](HISTORY.md), with implementation references under [archive/](archive/README.md).
+The active product is an original-source library and daily NotebookLM source pack, with a read-only local-file library browser. Earlier model-generated briefing, served browser and TTS implementations are retired; their history is summarized in [HISTORY.md](HISTORY.md), with implementation references under [archive/](archive/README.md).
 
 ## Implemented
 
@@ -13,8 +13,9 @@ The active product is an original-source library and daily NotebookLM source pac
 - Deduplicate exact repeated captures in the daily pack while preserving all provenance.
 - Add at most three conservative, explicitly dated historical background documents.
 - Publish source text, diagram PDFs, optional event material, manifests and Notebook instructions atomically as immutable revisions.
-- Run daily at 10:30 America/New_York; admit late arrivals between retrievals within the bounded extension.
+- Check mail at 10:30 and 11:30 America/New_York, requiring two of the expected same-day early newsletters; process any pending mail at the 12:30 fallback and skip an empty queue. Admit late arrivals between retrievals within the bounded extension once processing begins.
 - Support offline rebuilds, explicit retrieval retries and hash verification.
+- Explore the shared library through [index.html](index.html), with full-text search, provenance, versions, run status, source-pack links and read-only SQL. A linked offline schema diagram explains the browser projection. CLI jobs maintain private snapshots; refresh the page manually. See [local browser instructions](docs/local-library.md).
 
 The [operating guide](docs/source-workflow.md) defines behavior and limits. Settings are in `config/briefing.json`; machine paths belong in git-ignored `config/local.json`. Manual NotebookLM upload and Audio Overview generation remain outside this application. No cloud model credentials are needed by the current workflow.
 

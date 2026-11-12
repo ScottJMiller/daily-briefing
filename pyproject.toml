@@ -18,3 +18,6 @@ exclude = ["archive*", "tests*"]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+briefing = ["browser_assets/*", "browser_assets/fonts/*", "browser_assets/textures/*", "browser_assets/vendor/*"]

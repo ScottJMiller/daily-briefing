@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Daily Briefing · Source Library</title>
+<link rel="stylesheet" href="briefing/browser_assets/library.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('source-library-theme')||'light'}catch{}</script>
+<script src="briefing/browser_assets/vendor/sql-engine.js" defer></script>
+<script src="data/briefing/browser/library.js" defer></script>
+<script src="data/briefing/browser/status.js" defer></script>
+<script src="briefing/browser_assets/library.js" defer></script>
+</head>
+<body>
+<header><div><p class="eyebrow">PERSONAL SOURCE LIBRARY · LOCAL FILE</p><h1>Daily Briefing</h1><p>Newsletters, original articles &amp; the ByteByteGo archive.</p></div><div class="toolbar"><button id="refresh">Refresh ↻</button><button id="theme">Dark mode</button></div></header>
+<div class="status-strip"><span id="status-badge" role="status">Loading</span><span id="status-detail">Opening the local snapshot…</span><span id="snapshot-time"></span></div>
+<nav aria-label="Main"><button data-view="library" aria-current="page">01 Library</button><button data-view="runs">02 Runs &amp; output</button><button data-view="sql">03 SQL workspace</button></nav>
+<main>
+<section id="view-library">
+<div class="filters"><label>Search titles and captured text<input id="search" type="search" placeholder="e.g. database replication" autocomplete="off"></label><label>Collection<select id="collection"><option value="">All sources</option><option value="bbg">ByteByteGo</option><option value="email">Newsletter &amp; linked sources</option></select></label><label>Access scope<select id="scope"><option value="">All scopes</option></select></label><label>Newsletter<select id="newsletter"><option value="">All newsletters</option></select></label></div>
+<div class="library-layout"><aside class="results"><p id="result-count" aria-live="polite">Loading library…</p><div id="source-list"></div><div class="pagination"><button id="previous">← Previous</button><span id="page-number"></span><button id="next">Next →</button></div></aside><article id="reader"><p class="eyebrow">THE READING ROOM</p><h2>Your sources, together.</h2><p>Search across the newsletter captures and ByteByteGo. Select a source to read its exact captured text, inspect its history and follow its references.</p><p id="library-counts"></p></article></div>
+</section>
+<section id="view-runs" hidden><div class="section-heading"><h2>Processing &amp; daily output</h2><p>Refresh to read the most recently saved status. This page runs no collection jobs.</p></div><div id="processing"></div><div class="run-layout"><div><h3>Source packs</h3><div id="packs"></div></div><div><h3>Run history</h3><div id="runs"></div></div></div></section>
+<section id="view-sql" hidden><div class="section-heading"><h2>SQL workspace</h2><p>SQLite queries against a read-only browser snapshot. Full captured text is in <code>sources.body</code>; <code>versions</code> also includes older captures.</p><p><a href="briefing/browser_assets/schema.html" target="_blank" rel="noopener">Database schema diagram ↗</a></p></div><div class="sql-layout"><div><label for="examples">Example query</label><select id="examples"><option value="overview">Sources by provider and scope</option><option value="text">Search full text</option><option value="newsletter">Newsletter provenance</option><option value="versions">Sources with multiple versions</option><option value="relations">References &amp; relationships</option><option value="schema">Database schema</option></select><label for="query">SQL · Ctrl/⌘ + Enter to run</label><textarea id="query" rows="10" spellcheck="false"></textarea><div class="toolbar"><button id="execute">Run query →</button><button id="cancel" disabled>Cancel</button><button id="csv" disabled>Export CSV</button></div><p id="sql-message" role="status"></p></div><aside class="schema"><h3>Schema guide</h3><p><b>sources</b> — latest version of each document. id is a version ID.</p><p><b>documents</b> — stable ID, identity, latest_version_id.</p><p><b>versions</b> — id, document_id, title, provider, kind, scope, status, published_date, captured_at, word_count, body, metadata_json.</p><p><b>appearances</b> — document_id, version_id, date, newsletter, message_id, metadata_json.</p><p><b>relations</b> — source_id, relation, target, metadata_json.</p><p><b>notes</b> — document_id, created_at, text.</p><p><b>imports</b> — key, metadata_json.</p><p>SELECT and WITH queries. Up to 1,000 rows; a 10-second timeout keeps the page responsive. Source and version IDs in results open the reader.</p></aside></div><div id="sql-results" tabindex="0"></div></section>
+</main><footer><span>PRIVATE · NO SERVER · NO MODEL CALLS</span><span id="library-time"></span></footer>
+<div id="notice" role="alert" hidden></div>
+</body></html>

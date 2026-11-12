@@ -204,8 +204,26 @@ def publish_saved(catalog,state,config,folder,date,imports,output=None,backgroun
             'errors':missing,'outputs':result,'imports':imports}
 
 
-def run(state,config,*,date,since=None,mailbox_path=None,eml_paths=None,max_messages=None,resume=None,retry=False,output_root=None,automatic=False):
-    run_id=resume or str(uuid.uuid4());directory=private_dir(state.directory/'runs'/run_id);folder=private_dir(state.directory/'source-packs'/date)
+def pending_messages(state,config,date,exclude=()):
+    """Eligible unprocessed newsletter mail, shared by readiness and capture."""
+    excluded=set(exclude);rows=[]
+    for message in state.records('messages'):
+        day=datetime.fromisoformat(message['received_at'] or message['sent_at']).astimezone(ZoneInfo(config['timezone'])).date().isoformat()
+        if (options(config)['start_date']<=day<=date and message['id'] not in excluded
+                and not state.get('source_pack:message:'+message['id'])):
+            rows.append(message)
+    return sorted(rows,key=lambda message:message['received_at'] or message['sent_at'])
+
+
+def run(state,config,**kwargs):
+    from .browser import activity
+    run_id=kwargs.get('resume') or str(uuid.uuid4())
+    with activity(state,config,kwargs['date'],run_id) as progress:
+        return _run(state,config,**kwargs,_run_id=run_id,progress=progress)
+
+
+def _run(state,config,*,date,since=None,mailbox_path=None,eml_paths=None,max_messages=None,resume=None,retry=False,output_root=None,automatic=False,_run_id=None,progress=None):
+    run_id=_run_id or resume or str(uuid.uuid4());directory=private_dir(state.directory/'runs'/run_id);folder=private_dir(state.directory/'source-packs'/date)
     settings=options(config);sources=read_json(ROOT/'config/sources.json')['sources'];errors=[];selected=[]
     if resume:
         job=read_json(directory/'job.json')
@@ -215,11 +233,7 @@ def run(state,config,*,date,since=None,mailbox_path=None,eml_paths=None,max_mess
     existing=read_json(folder/'prepared.json') if (folder/'prepared.json').exists() else None
     if existing:selected=list(dict.fromkeys([e['id'] for e in existing['emails']]+selected))
     def incoming():
-        rows=[]
-        for m in state.records('messages'):
-            day=datetime.fromisoformat(m['received_at'] or m['sent_at']).astimezone(ZoneInfo(config['timezone'])).date().isoformat()
-            if settings['start_date']<=day<=date and not state.get('source_pack:message:'+m['id']) and m['id'] not in selected:rows.append(m)
-        return sorted(rows,key=lambda m:m['received_at'] or m['sent_at'])
+        return pending_messages(state,config,date,selected)
     candidates=[] if eml_paths else incoming()
     if max_messages:candidates=candidates[:max(0,max_messages-len(selected))]
     selected.extend(m['id'] for m in candidates)
@@ -227,9 +241,13 @@ def run(state,config,*,date,since=None,mailbox_path=None,eml_paths=None,max_mess
     plan=make_plan(folder,date,[messages[i] for i in selected],sources,existing)
     write_json(directory/'job.json',{'run_id':run_id,'pipeline':VERSION,'date':date,'source_directory':str(folder.relative_to(ROOT)),
                                      'selected_message_ids':selected,'started_at':utcnow()})
+    completed=0
+    if progress:progress('Retrieving linked sources',selected_messages=len(selected),completed=0,total=len(plan['documents']))
     deadline=datetime.now(timezone.utc)+timedelta(minutes=config.get('late_arrival_extension_minutes',30));last_check=datetime.now(timezone.utc)
     def stragglers(current):
-        nonlocal last_check
+        nonlocal last_check,completed
+        completed+=1
+        if progress:progress('Retrieving linked sources',selected_messages=len(selected),completed=completed,total=len(current['documents']))
         now=datetime.now(timezone.utc)
         if eml_paths or now>=deadline or (now-last_check).total_seconds()<60:return
         last_check=now;errors.extend(collect(state,config,run_id,mailbox_path=mailbox_path)['errors']);new=incoming()
@@ -241,13 +259,17 @@ def run(state,config,*,date,since=None,mailbox_path=None,eml_paths=None,max_mess
     # One pass plus appended straggler batches; no idle wait until the deadline.
     processed=0
     while processed<len(plan['documents']):
+        completed=0
         before=len(plan['documents']);errors.extend(retrieve(folder,retry,on_document=stragglers)['errors']);processed=before
         plan=read_json(folder/'prepared.json')
     catalog=open_catalog(config)
     try:
         with catalog.locked():
+            if progress:progress('Indexing the shared source library')
             imports=index_sources(catalog,state,config)
+            if progress:progress('Retrieving ByteByteGo references')
             _,reference_attempts=bbg_references(catalog,config,date,folder,fetch=True,retry=retry)
+            if progress:progress('Publishing the source pack and diagram companions')
             report=publish_saved(catalog,state,config,folder,date,imports,output_root)
             errors.extend(r for r in reference_attempts if r['status']=='missing_capture')
     finally:catalog.close()

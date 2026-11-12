@@ -69,6 +69,18 @@ def main():
                 page.wait_for_function("document.querySelectorAll('.audio-track audio').length === 2")
                 page.locator('.audio-track select').first.select_option('1.5')
                 assert page.locator('.audio-track audio').first.evaluate('(audio)=>audio.playbackRate')==1.5
+                volume=page.locator('.audio-volume').first
+                volume.press('Home');volume.press('ArrowRight')
+                assert abs(page.locator('.audio-track audio').first.evaluate('(audio)=>audio.volume')-0.01)<0.001
+                seek=page.locator('.audio-seek').first;seek.press('Home');seek.press('ArrowRight')
+                assert abs(page.locator('.audio-track audio').first.evaluate('(audio)=>audio.currentTime')-0.1)<0.05
+                page.locator('.audio-track audio').evaluate_all('(items)=>items.forEach(a=>a.loop=true)')
+                page.locator('.audio-track').first.get_by_role('button',name='Play ',exact=False).click()
+                page.wait_for_function("!document.querySelector('.audio-track audio').paused")
+                page.locator('.audio-track').nth(1).get_by_role('button',name='Play ',exact=False).click()
+                page.wait_for_function("document.querySelector('.audio-track audio').paused && !document.querySelectorAll('.audio-track audio')[1].paused")
+                page.locator('.audio-track').nth(1).get_by_role('button',name='Pause ',exact=False).click()
+                assert page.locator('.audio-track audio').nth(1).evaluate('(audio)=>audio.paused')
                 state.set('automation:daily',{'date':date,'status':'waiting_for_mail','reason':'Waiting for expected mail','next_check':date+'T11:30:00-05:00'});export_status(state,config)
                 page.locator('#refresh').click();page.wait_for_function("document.querySelector('#status-badge').textContent === 'waiting'")
                 assert page.locator('#view-runs').is_visible()

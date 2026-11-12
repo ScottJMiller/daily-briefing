@@ -109,6 +109,31 @@ async function openSource(id){
 }
 
 const audioElements=new Set();
+function audioControls(audio,name){
+ const panel=node('div',undefined,'audio-controls');panel.setAttribute('role','group');panel.setAttribute('aria-label','Audio controls for '+name);
+ const row=node('div',undefined,'audio-buttons'),play=node('button','▶'),mute=node('button','◖))');
+ play.type=mute.type='button';
+ const clock=node('span',undefined,'audio-clock');
+ const seek=node('input');seek.type='range';seek.min=0;seek.max=Number.isFinite(audio.duration)?audio.duration:0;seek.step=0.1;seek.value=0;seek.className='audio-seek';seek.setAttribute('aria-label','Seek in '+name);
+ const volume=node('input');volume.type='range';volume.min=0;volume.max=1;volume.step=0.01;volume.value=audio.volume;volume.className='audio-volume';volume.setAttribute('aria-label','Volume for '+name);
+ const status=node('span',undefined,'audio-control-status');status.setAttribute('role','status');
+ const time=seconds=>{seconds=Math.max(0,Math.floor(seconds||0));const hours=Math.floor(seconds/3600),minutes=Math.floor(seconds%3600/60),rest=String(seconds%60).padStart(2,'0');return hours?`${hours}:${String(minutes).padStart(2,'0')}:${rest}`:`${minutes}:${rest}`;};
+ const fill=range=>range.style.setProperty('--fill',(Number(range.max)?100*Number(range.value)/Number(range.max):0)+'%');
+ function sync(){
+  const playing=!audio.paused&&!audio.ended;play.textContent=playing?'❚❚':'▶';play.setAttribute('aria-label',(playing?'Pause ':'Play ')+name);
+  seek.max=Number.isFinite(audio.duration)?audio.duration:0;seek.value=audio.currentTime;fill(seek);
+  clock.textContent=time(audio.currentTime)+' / '+time(audio.duration);seek.setAttribute('aria-valuetext',clock.textContent);
+  const silent=audio.muted||audio.volume===0;mute.textContent=silent?'◖×':'◖))';mute.setAttribute('aria-label',(silent?'Unmute ':'Mute ')+name);mute.setAttribute('aria-pressed',String(silent));
+  volume.value=audio.muted?0:audio.volume;fill(volume);
+ }
+ play.onclick=()=>{if(!audio.paused)audio.pause();else audio.play().catch(error=>{status.textContent='Playback failed: '+error.message;});};
+ seek.oninput=()=>{audio.currentTime=Number(seek.value);fill(seek);sync();};
+ volume.oninput=()=>{audio.volume=Number(volume.value);audio.muted=false;sync();};
+ mute.onclick=()=>{if(audio.volume===0){audio.volume=1;audio.muted=false;}else audio.muted=!audio.muted;sync();};
+ for(const event of ['play','pause','ended','timeupdate','durationchange','volumechange'])audio.addEventListener(event,sync);
+ row.append(play,clock,node('span','VOL','audio-volume-label'),mute,volume);panel.append(row,seek,status);
+ audio.controls=false;audio.hidden=true;sync();return panel;
+}
 function audioSection(pack,open=false){
  const section=details('NotebookLM Audio Overview');section.classList.add('audio-overview');
  const body=node('div');section.append(body);let started=false;
@@ -123,7 +148,7 @@ function audioSection(pack,open=false){
    // Media metadata can be read from a local file even though fetch(file://) is restricted.
    const exists=await new Promise(resolve=>{const timer=setTimeout(()=>resolve(false),8000);audio.onloadedmetadata=()=>{clearTimeout(timer);resolve(true);};audio.onerror=()=>{clearTimeout(timer);resolve(false);};audio.src=url.href;});
    if(!exists){audio.removeAttribute('src');audio.load();return false;}
-   count++;const track=node('div',undefined,'audio-track');track.append(node('p',name),audio);
+   count++;const track=node('div',undefined,'audio-track');track.append(node('p',name),audio,audioControls(audio,name));
    const speed=node('select');speed.setAttribute('aria-label','Playback speed for '+name);
    for(const rate of [0.75,1,1.25,1.5,1.75,2]){const option=node('option',rate+'×');option.value=rate;option.selected=rate===1;speed.append(option);}
    speed.onchange=()=>{audio.playbackRate=Number(speed.value);};const controls=node('div',undefined,'file-links');controls.append(speed,link('Open audio file',url.href));track.append(controls);body.insertBefore(track,message);

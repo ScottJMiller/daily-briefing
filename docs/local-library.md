@@ -10,7 +10,7 @@ The three views are:
 
 ## NotebookLM audio
 
-Each source-pack card in **Runs & output** has an **Audio Overview** section with native audio controls, seeking, volume and a playback-speed selector. Starting one player pauses any other playing overview. Place your downloaded M4A files beside that pack's `manifest.json`, using:
+Each source-pack card in **Runs & output** has an **Audio Overview** section with themed play/pause, seek and volume controls and a playback-speed selector. The sliders support keyboard arrow keys and Home/End. Sliders and all page scrollbars follow the light/dark palette. Starting one player pauses any other playing overview. Place your downloaded M4A files beside that pack's `manifest.json`, using:
 
 ```text
 briefing_261112.m4a                    # one overview

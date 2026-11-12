@@ -36,6 +36,8 @@ def parser():
     sub.add_parser('status')
     browser=sub.add_parser('browser',help='Export the private library and run snapshots for the local index.html.')
     browser.add_argument('action',choices=['export'])
+    calendar=sub.add_parser('calendar',help='Create events.ics and an export report beside an existing events.md.')
+    calendar.add_argument('events',help='Project-relative path to events.md.')
     edition=sub.add_parser('today',help='Locate the current or latest source pack.')
     edition.add_argument('--date');edition.add_argument('--latest',action='store_true')
     schedule=sub.add_parser('schedule',help='Manage the daily mail checks and source-pack timer.')
@@ -56,6 +58,9 @@ def main(argv=None):
     state=None
     try:
         config=load(args.state);state=State(config['state']);cmd=args.command
+        if cmd=='calendar':
+            from .calendar_export import export_file
+            print(json.dumps(export_file(project_path(args.events)),indent=2));return 0
         if cmd=='browser':
             if args.state:p.error('The root index.html uses the default state directory; export it without --state.')
             from .browser import export_library
@@ -120,7 +125,7 @@ def main(argv=None):
         print('briefing: '+str(exc),file=sys.stderr);return 2
     finally:
         if state is not None:
-            if args.command in {'run','build','scheduled','schedule'} or (args.command=='sources' and args.source_command in {'index','note'}):
+            if args.command in {'run','build','scheduled','schedule','calendar'} or (args.command=='sources' and args.source_command in {'index','note'}):
                 from .browser import refresh
                 library=args.command in {'run','build'} or (args.command=='sources' and args.source_command in {'index','note'}) or (args.command=='scheduled' and bool(locals().get('result',{}).get('source_pack')))
                 refresh(state,config,library=library)

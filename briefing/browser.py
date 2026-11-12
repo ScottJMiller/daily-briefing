@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import sys
 import uuid
@@ -39,12 +40,18 @@ def packs(config):
             add('Upload checklist',outputs.get('index'))
             for n,value in enumerate(outputs.get('source_packs',[]),1):add('Source pack '+str(n),value)
             for key,label in [('events','Events'),('notebook_instructions','Notebook instructions'),('library_additions','Library additions')]:add(label,outputs.get(key))
+            add('Thunderbird calendar (.ics)',outputs.get('events_calendar') or str(path.parent/'events.ics'))
+            add('Calendar export details',outputs.get('events_calendar_report') or str(path.parent/'events-calendar-report.json'))
             add('Manifest',str(path))
             for companion in manifest.get('visual_companions',[]):
                 if isinstance(companion,dict):
                     for key in ['pdf','html','pdf_path','html_path']:
                         if companion.get(key):add('Diagram companion ('+key+')',str(path.parent/companion[key]))
+            dates=[manifest['date'].replace('-','')[2:],manifest['date'].replace('-',''),manifest['date']]
+            pattern=re.compile(r'^briefing(?:-\d{2})?_('+'|'.join(re.escape(d) for d in dates)+r')\.m4a$',re.I)
+            audio=[{'name':audio.name,'href':file_link(str(audio))} for audio in sorted(path.parent.iterdir()) if audio.is_file() and pattern.fullmatch(audio.name)]
             result.append({'date':manifest['date'],'revision':manifest['revision'],'documents':len(manifest.get('documents',[])),
+                           'directory_href':path.parent.resolve().as_uri()+'/', 'audio':audio,
                            'events':len(manifest.get('events',[])),'warnings':manifest.get('warnings',[]),'files':files})
         except (OSError,ValueError,KeyError) as exc:
             result.append({'date':path.parent.parent.name,'revision':path.parent.name,'error':str(exc),'files':[]})

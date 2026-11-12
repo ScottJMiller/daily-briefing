@@ -16,6 +16,7 @@ The active product is an original-source library and daily NotebookLM source pac
 - Check mail at 10:30 and 11:30 America/New_York, requiring two of the expected same-day early newsletters; process any pending mail at the 12:30 fallback and skip an empty queue. Admit late arrivals between retrievals within the bounded extension once processing begins.
 - Support offline rebuilds, explicit retrieval retries and hash verification.
 - Explore the shared library through [index.html](index.html), with full-text search, provenance, versions, run status, source-pack links and read-only SQL. A linked offline schema diagram explains the browser projection. CLI jobs maintain private snapshots; refresh the page manually. See [local browser instructions](docs/local-library.md).
+- Export scheduled invitations as daily Thunderbird-compatible `events.ics`, deduplicating repeated events and reporting ambiguous schedules. Play manually added NotebookLM single/multipart M4A overviews from the local source-pack folders, including files added after snapshot generation.
 
 The [operating guide](docs/source-workflow.md) defines behavior and limits. Settings are in `config/briefing.json`; machine paths belong in git-ignored `config/local.json`. Manual NotebookLM upload and Audio Overview generation remain outside this application. No cloud model credentials are needed by the current workflow.
 

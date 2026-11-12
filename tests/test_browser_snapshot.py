@@ -54,11 +54,16 @@ class BrowserSnapshotTests(SourceCase):
     def test_pack_files_and_companions_resolve_relative_to_manifest(self):
         folder=self.config['exports']/'source-packs/2026-11-12/revision-1';folder.mkdir(parents=True)
         (folder/'source-pack.md').write_text('Original source pack');(folder/'visual.pdf').write_bytes(b'fixture')
+        (folder/'briefing-01_261112.m4a').write_bytes(b'fixture audio')
+        (folder/'briefing_261111.m4a').write_bytes(b'wrong date')
+        (folder/'events.ics').write_text('BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n')
         write_json(folder/'manifest.json',{'date':'2026-11-12','revision':1,'outputs':{'source_packs':[str(folder/'source-pack.md')]},
                    'visual_companions':[{'pdf':'visual.pdf'}]})
         pack=export_status(self.state,self.config)['packs'][0]
         self.assertIn('file://',pack['files'][0]['href'])
         self.assertTrue(any(f['href']==(folder/'visual.pdf').as_uri() for f in pack['files']))
+        self.assertEqual([a['name'] for a in pack['audio']],['briefing-01_261112.m4a'])
+        self.assertTrue(any(f['href']==(folder/'events.ics').as_uri() for f in pack['files']))
 
     def test_observability_failure_does_not_fail_collection(self):
         with patch('briefing.browser.export_status',side_effect=OSError('Fixture disk error')),patch('sys.stderr'):

@@ -35,7 +35,7 @@ class StateAndCommandTests(SourceCase):
         self.assertIsNone(self.state.db.execute('SELECT 1 FROM checkpoints WHERE run=?',('bad-checkpoint',)).fetchone())
     def test_cli_has_no_retired_execution_paths(self):
         choices=next(a.choices for a in parser()._actions if getattr(a,'choices',None))
-        self.assertEqual(set(choices),{'run','build','sources','search','status','browser','today','schedule','scheduled'})
+        self.assertEqual(set(choices),{'run','build','sources','search','status','browser','calendar','today','schedule','scheduled'})
         with patch.dict('sys.modules',{'briefing_eval':None,'briefing.client':None,'briefing.audio':None,'briefing.web':None}),patch('builtins.print'):
             self.assertEqual(main(['--state',str(self.root.relative_to(__import__('briefing_access.storage',fromlist=['ROOT']).ROOT)),'status']),0)
     def test_same_day_scheduler_guard_prevents_work_after_cleanup(self):

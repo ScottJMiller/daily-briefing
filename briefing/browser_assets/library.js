@@ -108,6 +108,45 @@ async function openSource(id){
  }catch(error){notice(error.message);}
 }
 
+const audioElements=new Set();
+function audioSection(pack,open=false){
+ const section=details('NotebookLM Audio Overview');section.classList.add('audio-overview');
+ const body=node('div');section.append(body);let started=false;
+ async function load(){
+  if(started)return;started=true;
+  const message=node('p','Checking local audio files…','muted');body.append(message);
+  const date=pack.date.replaceAll('-','').slice(2),found=new Set();let count=0;
+  async function add(name,href){
+   if(found.has(name))return true;found.add(name);
+   let url;try{url=new URL(href);if(url.protocol!=='file:')return false;}catch{return false;}
+   const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',name);
+   // Media metadata can be read from a local file even though fetch(file://) is restricted.
+   const exists=await new Promise(resolve=>{const timer=setTimeout(()=>resolve(false),8000);audio.onloadedmetadata=()=>{clearTimeout(timer);resolve(true);};audio.onerror=()=>{clearTimeout(timer);resolve(false);};audio.src=url.href;});
+   if(!exists){audio.removeAttribute('src');audio.load();return false;}
+   count++;const track=node('div',undefined,'audio-track');track.append(node('p',name),audio);
+   const speed=node('select');speed.setAttribute('aria-label','Playback speed for '+name);
+   for(const rate of [0.75,1,1.25,1.5,1.75,2]){const option=node('option',rate+'×');option.value=rate;option.selected=rate===1;speed.append(option);}
+   speed.onchange=()=>{audio.playbackRate=Number(speed.value);};const controls=node('div',undefined,'file-links');controls.append(speed,link('Open audio file',url.href));track.append(controls);body.insertBefore(track,message);
+   audioElements.add(audio);audio.addEventListener('play',()=>{for(const other of audioElements)if(other!==audio)other.pause();});
+   audio.addEventListener('error',()=>{message.textContent='An audio file could not be played. Check that it finished copying, then refresh.';});
+   return true;
+  }
+  for(const file of pack.audio||[])await add(file.name,file.href);
+  if(pack.directory_href){
+   await add('briefing_'+date+'.m4a',new URL('briefing_'+date+'.m4a',pack.directory_href).href);
+   for(let part=1;part<=99;part++){
+    const name='briefing-'+String(part).padStart(2,'0')+'_'+date+'.m4a';
+    if(!await add(name,new URL(name,pack.directory_href).href))break;
+   }
+  }
+  message.textContent=count?count+' audio file'+(count===1?'':'s')+' · added by you · use Refresh after copying new files.':
+   'No audio files found. Add briefing_'+date+'.m4a or briefing-01_'+date+'.m4a, briefing-02_'+date+'.m4a, etc., then refresh.';
+ }
+ section.addEventListener('toggle',()=>{if(section.open)load();});
+ if(open){section.open=true;load();}
+ return section;
+}
+
 function renderStatus(){
  const s=window.RUN_STATUS;if(!s){$('status-badge').textContent='Unavailable';$('status-detail').textContent='Export the browser snapshot to load run status.';return;}
  const stale=s.status==='running'&&Date.now()-Date.parse(s.progress?.updated_at||s.updated_at)>15*60*1000;
@@ -117,7 +156,7 @@ function renderStatus(){
  const a=s.automation||{};if(a.next_check)card.append(node('p','Next mail check: '+stamp(a.next_check)));if(a.reason)card.append(node('p',a.reason));
  for(const check of a.checks||[])card.append(node('p',`${check.slot}: ${(check.present_expected||[]).join(', ')||'no expected senders'} · ${check.pending_messages} pending messages · ${check.ready?'ready':'not ready'}`));
  card.append(node('p','Scheduled checks: 10:30, 11:30, 12:30 · '+s.timezone,'muted'));if(s.latest_check?.report_href)card.append(link('Latest scheduled-check report',s.latest_check.report_href));processing.append(card);
- for(const pack of s.packs||[]){const c=node('div',undefined,'card');c.append(node('h3',pack.date+' · revision '+pack.revision),node('p',`${pack.documents??'?'} documents · ${pack.events??0} events`));const files=node('div',undefined,'file-links');for(const f of pack.files)files.append(link(f.label,f.href));c.append(files);if(pack.error)c.append(node('p',pack.error,'errors'));if(pack.warnings?.length){const d=details('Warnings ('+pack.warnings.length+')');d.append(node('pre',JSON.stringify(pack.warnings,null,2),'errors'));c.append(d);}$('packs').append(c);}
+ for(const [i,pack] of (s.packs||[]).entries()){const c=node('div',undefined,'card');c.append(node('h3',pack.date+' · revision '+pack.revision),node('p',`${pack.documents??'?'} documents · ${pack.events??0} events`));const files=node('div',undefined,'file-links');for(const f of pack.files)files.append(link(f.label,f.href));c.append(files);if(pack.directory_href||pack.audio?.length)c.append(audioSection(pack,i===0));if(pack.error)c.append(node('p',pack.error,'errors'));if(pack.warnings?.length){const d=details('Warnings ('+pack.warnings.length+')');d.append(node('pre',JSON.stringify(pack.warnings,null,2),'errors'));c.append(d);}$('packs').append(c);}
  if(!s.packs?.length)$('packs').append(node('p','No source packs have been published.'));
  for(const run of s.runs||[]){const c=node('div',undefined,'card');c.append(node('h3',run.date+' · '+run.status),node('p',stamp(run.started_at)),node('p',`${run.selected_messages} messages · ${run.captured_sources??'—'} captured sources`),node('p',run.run_id,'muted'));if(run.report)c.append(link('Full run report',run.report));if(run.errors?.length){const d=details('Issues ('+run.errors.length+')');d.append(node('pre',JSON.stringify(run.errors,null,2),'errors'));c.append(d);}$('runs').append(c);}
 }

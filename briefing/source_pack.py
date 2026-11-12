@@ -76,7 +76,7 @@ def visual_companions(directory, versions):
 def publish(catalog, date, current, outcomes, plan, exports, settings, import_reports=None, make_visuals=True):
     """Publish an immutable revision only after all text/manifests are written."""
     background=catalog.historical(current,date,settings.get('background_documents',3))
-    identity=sha256(json.dumps({'version':VERSION,'renderer_revision':2,'date':date,'current':sorted(v['id'] for v in current),
+    identity=sha256(json.dumps({'version':VERSION,'renderer_revision':3,'date':date,'current':sorted(v['id'] for v in current),
         'background':[b['version']['id'] for b in background],'outcomes':outcomes,'controls':plan.get('excluded_controls',[]),
         'settings':settings,'visual_companions':make_visuals,'imports':import_reports or {}},sort_keys=True).encode())
     parent=private_dir(exports/'source-packs'/date)
@@ -143,6 +143,8 @@ def publish(catalog, date, current, outcomes, plan, exports, settings, import_re
             if v.get('event'): event_lines += ['Original structured schedule metadata:','```json',json.dumps(v['event'],ensure_ascii=False,indent=2),'```','']
             event_lines += v.get('urls',[])+['']
         write_private(stage/'events.md','\n'.join(event_lines)+'\n')
+        from .calendar_export import export_file
+        calendar=export_file(stage/'events.md')
         visuals=visual_companions(stage,[v for _,v,_ in entries]) if make_visuals else []
         write_private(stage/'notebook-instructions.txt',
             'Create a natural two-host discussion of the supplied daily source pack. Cover the distinct substantive developments, arguments, methods and useful resources across the sources. Combine overlapping coverage without treating repetition as independent confirmation. Preserve important quantities, mechanisms, conditions and disagreements. Identify whose announcement or argument it is. Clearly distinguish dated historical background from current news. Do not invent connections or facts. Use the diagram companions where provided. Event invitations are a separate optional source. Favor useful detail and understanding over a short fixed runtime.\n')
@@ -159,7 +161,9 @@ def publish(catalog, date, current, outcomes, plan, exports, settings, import_re
         index=['# Daily Source Pack — '+date,'',
                'Upload the following preserved-text file(s) to NotebookLM, plus useful diagram PDFs. Event invitations are optional. No intermediate AI summaries or TTS were generated.','']
         index += ['- ['+o['path']+']('+o['path']+') — '+str(o['words'])+' words' for o in outputs]
-        index += ['- [Discussion instructions](notebook-instructions.txt)','- [Optional event invitations](events.md)','']
+        index += ['- [Discussion instructions](notebook-instructions.txt)','- [Optional event invitations](events.md)',
+                  '- [Thunderbird calendar import](events.ics) — '+str(calendar['exported'])+' distinct events',
+                  '- [Calendar export details](events-calendar-report.json)','']
         if visuals:
             index += ['## Diagram companions','']
             title_map={v['document_id']:v['title'] for _,v,_ in entries}
@@ -181,6 +185,8 @@ def publish(catalog, date, current, outcomes, plan, exports, settings, import_re
             'outputs':{'index':str((final/'index.md').relative_to(ROOT)),
                 'source_packs':[str((final/o['path']).relative_to(ROOT)) for o in outputs],
                 'events':str((final/'events.md').relative_to(ROOT)),
+                'events_calendar':str((final/'events.ics').relative_to(ROOT)),
+                'events_calendar_report':str((final/'events-calendar-report.json').relative_to(ROOT)),
                 'library_additions':str((final/'library-additions.json').relative_to(ROOT)),
                 'notebook_instructions':str((final/'notebook-instructions.txt').relative_to(ROOT))}}
         write_json(stage/'manifest.json',manifest)

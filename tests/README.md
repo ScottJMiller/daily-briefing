@@ -10,6 +10,7 @@ Run `.venv/bin/python -m unittest discover -s tests -v` from the project root. T
 - `test_source_workflow.py`: immutable source versions, notes, search, background selection, exact deduplication, lossless splitting, BBG exchange, stable identities, offline reconstruction, atomic publication and scheduled routing.
 - `test_state_and_cli.py`: preserved historical rows/settings, collection rollback, supported CLI commands and same-day scheduler protection.
 - `test_mail_readiness.py`: fixed retry times, same-day expected newsletters, delayed Thunderbird synchronization, stale/duplicate/processed mail, empty final checks, receipt timezones and persistent catch-up.
+- `test_calendar_export.py`: daily calendar publication, deduplication/stable UIDs, UTC conversion, all-day end dates, escaped/folded text and missing-schedule handling.
 
 After cleanup, the 84 offline checks were supplemented with 12 mail-readiness/schedule-installation tests and five static-browser snapshot tests. The active suite has no imports from the retired model/evaluation/UI packages.
 
@@ -23,4 +24,4 @@ The obsolete model, editor, long-form narration, audio, browser UI, evaluation-p
 .venv/bin/python tests/browser_library.py
 ```
 
-It uses isolated fixtures and checks browsing, SQL/CSV, cancellation and recovery, the schema diagram, manual status refresh, source-text escaping, themes and narrow layouts. It asserts that the interface makes no network requests.
+It uses isolated fixtures and checks browsing, SQL/CSV, cancellation and recovery, the schema diagram, manual status refresh, source-text escaping, M4A files added after snapshot export (single and numbered parts), playback speed, themes and narrow layouts. It asserts that the interface makes no network requests.

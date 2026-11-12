@@ -13,6 +13,7 @@ The daily user timer checks at **10:30 AM America/New_York**, retries at **11:30
 .venv/bin/briefing sources verify
 .venv/bin/briefing schedule status
 .venv/bin/briefing browser export
+.venv/bin/briefing calendar exports/source-packs/YYYY-MM-DD/revision-1/events.md
 ```
 
 For a fresh installation, use Python 3.10+, create `.venv`, and install with `python -m pip install -e .`. Dependencies are defined in **requirements.txt**. Chrome is used for optional diagram PDFs and the existing bounded public-page fallback; unavailable rendering is recorded rather than replaced with invented content. Set local mailbox/BBG paths in git-ignored `config/local.json`, then choose the initial collection window with `briefing run --since YYYY-MM-DD` before installing the timer.

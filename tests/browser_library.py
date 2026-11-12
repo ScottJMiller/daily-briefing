@@ -1,5 +1,6 @@
 """File:// integration check with isolated data; run explicitly with local Chrome."""
 from pathlib import Path
+import shutil
 import tempfile
 
 from playwright.sync_api import sync_playwright
@@ -18,7 +19,12 @@ def main():
             old=catalog.ingest('fixture-news','Original wording, 27B parameters.',{'title':'Fixture model release','kind':'article','provider':'Fixture newsletter','scope':'full_text','published_date':date,'captured_at':'2026-11-01T00:00:00Z'}, {'date':date,'newsletter':'Fixture newsletter'})
             catalog.ingest('fixture-news','Updated wording, 28B parameters. <script>window.SOURCE_EXECUTED=true</script>',{'title':'Fixture model release','kind':'article','provider':'Fixture newsletter','scope':'full_text','published_date':date,'captured_at':'2026-11-02T00:00:00Z'}, {'date':date,'newsletter':'Fixture newsletter'})
             catalog.ingest('fixture-bbg','Database replication with original source detail.',{'title':'ByteByteGo replication','kind':'article','provider':'ByteByteGo','scope':'email_article','published_date':date}, {'date':date,'newsletter':'ByteByteGo'})
+            pack=config['exports']/'source-packs'/date/'revision-1'
+            write_json(pack/'manifest.json',{'date':date,'revision':1,'outputs':{},'documents':[],'events':[]})
             export_library(state,config)
+            # These files are added AFTER snapshot export, just like a NotebookLM download.
+            short_date=date.replace('-','')[2:];sample=ROOT/'tests/fixtures/notebook-silence.m4a'
+            single=pack/('briefing_'+short_date+'.m4a');shutil.copyfile(sample,single)
             html=(ROOT/'index.html').read_text().replace('<head>','<head><base href="'+ROOT.as_uri()+'/">').replace('src="data/briefing/browser/','src="'+(state.directory/'browser').as_uri()+'/')
             page_path=root/'index.html';page_path.write_text(html)
             with sync_playwright() as p:
@@ -55,6 +61,14 @@ def main():
                 with page.expect_popup() as popup:page.get_by_role('link',name='Database schema diagram').click()
                 diagram=popup.value;diagram.wait_for_load_state();assert diagram.locator('svg').count()==1;diagram.close()
                 page.get_by_role('button',name='02 Runs & output').click()
+                page.wait_for_function("document.querySelectorAll('.audio-track audio').length === 1")
+                assert page.locator('.audio-track audio').first.evaluate('(audio)=>audio.duration > 0')
+                single.unlink()
+                for part in [1,2]:shutil.copyfile(sample,pack/(f'briefing-{part:02}_'+short_date+'.m4a'))
+                page.locator('#refresh').click()
+                page.wait_for_function("document.querySelectorAll('.audio-track audio').length === 2")
+                page.locator('.audio-track select').first.select_option('1.5')
+                assert page.locator('.audio-track audio').first.evaluate('(audio)=>audio.playbackRate')==1.5
                 state.set('automation:daily',{'date':date,'status':'waiting_for_mail','reason':'Waiting for expected mail','next_check':date+'T11:30:00-05:00'});export_status(state,config)
                 page.locator('#refresh').click();page.wait_for_function("document.querySelector('#status-badge').textContent === 'waiting'")
                 assert page.locator('#view-runs').is_visible()
@@ -70,7 +84,7 @@ def main():
                 assert not errors,errors
                 assert not remote,remote
                 browser.close()
-            print('PASS: local file browsing, exact versions, SQL, CSV, cancellation/recovery, schema link, status refresh, themes, mobile layout; no network requests.')
+            print('PASS: local file browsing, exact versions, SQL, CSV, cancellation/recovery, schema link, status refresh, added-later single/multipart M4A playback, themes, mobile layout; no network requests.')
         finally:catalog.close();state.db.close()
 
 

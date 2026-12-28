@@ -1,3 +1,8 @@
+![Status: Experimental](https://shields.io)
+
+> [!WARNING]
+> **Experimental Project:** This repository is an active prototype. APIs, structure, and features may break or change without notice.
+
 # Daily Briefing
 
 Capture subscribed newsletters and linked articles, maintain a shared searchable source library, and produce original-text source packs for manual NotebookLM upload. ByteByteGo contributes its existing local archive, diagrams and references.

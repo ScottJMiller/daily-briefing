@@ -1,5 +1,3 @@
-![Status: Experimental](https://shields.io)
-
 > [!WARNING]
 > **Experimental Project:** This repository is an active prototype. APIs, structure, and features may break or change without notice.
 
